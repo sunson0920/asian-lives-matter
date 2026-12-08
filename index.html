@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALM — Asian Lives Matter ($ALM) on BNB Chain</title>
+<meta name="description" content="$ALM — Asian Lives Matter. A community meme coin on BNB Chain born from the Liang Jie Cai (Jacky Liang) tragedy, the Brooklyn Bridge march, and a worldwide wave of support.">
+<meta property="og:title" content="$ALM — Asian Lives Matter">
+<meta property="og:description" content="Remembering Liang Jie Cai. A fist of Asian flags. A meme coin on BNB Chain.">
+<meta property="og:image" content="og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<style>
+:root{--red:#b00d14;--deep:#4a0509;--ink:#1a0204;--gold:#f6c453;--gold2:#c8921a;--cream:#fff6e6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--ink);color:var(--cream);line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:rgba(26,2,4,.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(246,196,83,.2)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.04em;text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:50%;border:2px solid var(--gold)}
+nav ul{display:flex;gap:22px;list-style:none;font-size:.9rem;font-weight:600}
+nav ul a{text-decoration:none;opacity:.85}nav ul a:hover{opacity:1;color:var(--gold)}
+.btn{display:inline-block;padding:12px 24px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid var(--gold);transition:.2s;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn.primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#2b0507}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(246,196,83,.35)}
+.btn.ghost{background:transparent;color:var(--gold)}.btn.ghost:hover{background:rgba(246,196,83,.12)}
+.hero{position:relative;text-align:center;padding:0 0 60px;background:radial-gradient(ellipse at 50% 0,#8a0c12 0,var(--deep) 55%,var(--ink) 100%)}
+.hero .banner{width:100%;max-height:420px;object-fit:cover;display:block;mask-image:linear-gradient(#000 75%,transparent)}
+.hero h1{font-size:clamp(2.6rem,9vw,5.5rem);font-weight:900;line-height:1;margin-top:-10px;background:linear-gradient(180deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .tag{font-size:clamp(1rem,3vw,1.4rem);letter-spacing:.35em;text-transform:uppercase;margin:10px 0 18px;color:var(--gold)}
+.hero p.lead{max-width:640px;margin:0 auto 26px;opacity:.9;font-size:1.1rem}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+section{padding:70px 0}
+h2{font-size:clamp(1.7rem,5vw,2.4rem);font-weight:900;margin-bottom:8px}
+h2 span{color:var(--gold)}
+.sub{opacity:.7;margin-bottom:30px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.about img{width:100%;max-width:380px;justify-self:center;border-radius:24px;border:3px solid var(--gold);box-shadow:0 0 60px rgba(176,13,20,.7)}
+.quote{margin-top:18px;border-left:4px solid var(--gold);background:rgba(255,255,255,.05);padding:16px 18px;border-radius:0 12px 12px 0;font-size:1rem}
+.quote cite{display:block;margin-top:8px;font-size:.85rem;opacity:.7;font-style:normal}
+.band{background:linear-gradient(180deg,var(--deep),var(--ink))}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(246,196,83,.25);border-radius:18px;padding:22px}
+.card .k{font-size:.78rem;text-transform:uppercase;letter-spacing:.15em;color:var(--gold);margin-bottom:6px}
+.card .v{font-size:1.35rem;font-weight:800;word-break:break-word}
+.ca{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:rgba(0,0,0,.4);border:1px dashed var(--gold);border-radius:16px;padding:14px 16px}
+.ca code{flex:1;min-width:240px;font-size:.95rem;word-break:break-all;color:var(--gold)}
+.ca button{padding:9px 20px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.step{position:relative;background:rgba(255,255,255,.05);border-radius:18px;padding:26px 22px 22px;border:1px solid rgba(255,255,255,.1)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:20px;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#2b0507;font-weight:900;display:grid;place-items:center}
+.step h3{margin-bottom:6px}.step p{opacity:.8;font-size:.95rem}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.notice{font-size:.82rem;opacity:.6;max-width:760px}
+footer{border-top:1px solid rgba(246,196,83,.2);padding:34px 0;text-align:center;font-size:.85rem;opacity:.85}
+footer p+p{margin-top:8px;opacity:.7}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,100px);background:var(--gold);color:#2b0507;padding:10px 22px;border-radius:999px;font-weight:800;transition:.3s;z-index:50}
+#toast.show{transform:translate(-50%,0)}
+.tl-title{margin:48px 0 18px;font-size:1.4rem;color:var(--gold)}
+.timeline{list-style:none;border-left:2px solid rgba(246,196,83,.4);margin-left:8px;padding-left:24px}
+.timeline li{position:relative;margin-bottom:18px}
+.timeline li::before{content:"";position:absolute;left:-32px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(246,196,83,.2)}
+.timeline time{display:block;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.timeline p{opacity:.9;font-size:.97rem}.timeline a{color:var(--gold)}
+.grid{columns:2 340px;column-gap:18px}
+.tcard{break-inside:avoid;margin-bottom:18px;background:rgba(255,255,255,.04);border:1px solid rgba(246,196,83,.25);border-radius:18px;padding:14px 14px 4px}
+.tcard .lab{font-size:.82rem;margin:0 4px 10px;opacity:.85}.tcard .lab b{color:var(--gold)}
+.tcard .twitter-tweet{margin:0 auto!important}
+.grid .wide{column-span:all}
+.about+.tl-title{margin-top:56px}
+@media(max-width:760px){.about{grid-template-columns:1fr}nav ul{display:none}section{padding:50px 0}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="logo-512.jpg" alt="ALM logo">$ALM</a>
+  <ul><li><a href="#about">Story</a></li><li><a href="#voices">Voices</a></li><li><a href="#token">Token</a></li><li><a href="#buy">How to buy</a></li><li><a href="#links">Links</a></li></ul>
+  <a class="btn primary" style="padding:8px 18px;font-size:.9rem" href="https://pancakeswap.finance/swap?chain=bsc&outputCurrency=0x435d3b5ae24181a5a0423c7c22ccdb0e66967777" target="_blank" rel="noopener">Buy</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <img class="banner" src="banner.jpg" alt="$ALM — Asian Lives Matter: flag fist logo on red">
+  <div class="wrap">
+    <h1>ASIAN LIVES MATTER</h1>
+    <div class="tag">$ALM · BNB Chain</div>
+    <p class="lead">In memory of Liang Jie Cai, “Jacky” — a chef who should have made it home. A fist of Asian flags, a march across the Brooklyn Bridge, and a community that refused to stay silent.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://pancakeswap.finance/swap?chain=bsc&outputCurrency=0x435d3b5ae24181a5a0423c7c22ccdb0e66967777" target="_blank" rel="noopener">Buy $ALM on PancakeSwap</a>
+      <a class="btn ghost" href="https://dexscreener.com/bsc/0xdfc4fd98d66821d2c22baf9c7fcbf6e7f47b7897" target="_blank" rel="noopener">Chart</a>
+    </div>
+  </div>
+</header>
+
+<section id="about"><div class="wrap">
+  <h2>The <span>Story</span></h2>
+  <p class="sub">Why $ALM exists — every fact below is linked to a source</p>
+  <div class="about">
+    <div>
+      <p><strong>Liang Jie Cai</strong> (known as <strong>Jacky Liang</strong>, 梁杰财) was a 42-year-old chef from Guangdong who came to New York in 2022 and worked long shifts in a Cantonese restaurant in Brooklyn to support his wife, his 11-year-old son and his 75-year-old mother in China.</p>
+      <p style="margin-top:12px">On <strong>November 25, 2026</strong> — Thanksgiving Eve — he was riding the D train home after an 11-hour shift when he was attacked by three teenagers, on the train and then on the Fort Hamilton Parkway platform in Brooklyn. He never regained consciousness and died on <strong>December 4</strong>. The city medical examiner ruled his death a homicide.</p>
+      <p style="margin-top:12px">He was <em>“a husband, a father and a community member”</em> who <em>“should’ve been able to get home,”</em> as Brooklyn District Attorney Eric Gonzalez put it. $ALM is a community tribute: a fist made of Asian flags — many nations, one fist — standing for remembrance, justice and unity.</p>
+      <blockquote class="quote">“Thousands of Asians marched today for an ‘Asian Lives Matter’ protest in NYC. Not a single store was looted.”
+      <cite>— @EndWokeness on X, Dec 5, 2026 · <a href="https://x.com/EndWokeness/status/2129369782915113116" target="_blank" rel="noopener">original post</a></cite></blockquote>
+    </div>
+    <img src="logo-512.jpg" alt="$ALM logo: fist of Asian flags">
+  </div>
+
+  <h3 class="tl-title">Timeline</h3>
+  <ol class="timeline">
+    <li><time>Nov 25 · 9:20 PM ET</time><p>Liang is attacked on a northbound D train and on the Fort Hamilton Parkway platform in Brooklyn after finishing work. <a href="https://www.bbc.co.uk/news/articles/cj5y175vxe9ko" target="_blank" rel="noopener">BBC</a> · <a href="https://www.cnn.com/2026/12/07/us/liang-jie-cai-death-what-we-know" target="_blank" rel="noopener">CNN</a></p></li>
+    <li><time>Dec 4</time><p>Liang dies after nine days on life support. His family decides to donate his organs. <a href="https://en.wikipedia.org/wiki/Killing_of_Jacky_Jie_Cai_Liang" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.nbcnewyork.com/news/local/charges-in-chefs-nyc-subway-beating-death-upgraded-to-murder-as-outrage-mounts/6580631/" target="_blank" rel="noopener">NBC New York</a></p></li>
+    <li><time>Dec 4 · online</time><p>The case spreads on X. A post reading “Chinese lives matter” is answered by Elon Musk with “Yes”; he also reposts coverage of the case. See the posts below.</p></li>
+    <li><time>Dec 5</time><p>The medical examiner rules the death a homicide. Thousands rally in downtown Brooklyn, cross the Brooklyn Bridge and gather near City Hall chanting “Justice for Jacky.” <a href="https://www.globaltimes.cn/page/202612/1375887.shtml" target="_blank" rel="noopener">Global Times</a> · <a href="https://www.cnn.com/2026/12/07/us/liang-jie-cai-death-what-we-know" target="_blank" rel="noopener">CNN</a></p></li>
+    <li><time>Dec 5 · 7:18 PM ET</time><p>@EndWokeness posts video of the “Asian Lives Matter” march in NYC. It passes 4.6 million views.</p></li>
+    <li><time>Dec 5 · ~10:31 PM ET</time><p>The earliest $ALM liquidity pool listed on DexScreener is created on BNB Chain (pool creation time per DexScreener).</p></li>
+    <li><time>Dec 7</time><p>A Brooklyn grand jury indicts the 17-year-old suspect for murder; the 13-year-old faces a murder charge in family court. <a href="https://www.foxnews.com/us/brooklyn-chef-jacky-liang-subway-beating-suspect-faces-upgraded-murder-charge" target="_blank" rel="noopener">Fox News</a> · <a href="https://www.nbcnewyork.com/news/local/charges-in-chefs-nyc-subway-beating-death-upgraded-to-murder-as-outrage-mounts/6580631/" target="_blank" rel="noopener">NBC New York</a></p></li>
+    <li><time>Dec 8 · 12:13 AM ET</time><p><strong>CZ</strong> posts that he is donating in Liang’s memory to support his wife, son and mother.</p></li>
+    <li><time>Dec 8 · 12:52 AM ET</time><p><strong>Elon Musk</strong> replies to CZ: “I will too.” <a href="https://www.newsweek.com/entertainment/celebrities-donate-nyc-subway-victim-family-12803969" target="_blank" rel="noopener">Newsweek</a></p></li>
+    <li><time>Dec 8 · ~1:00 AM ET</time><p>New $ALM pools (PancakeSwap v3 and Uniswap v4 on BNB Chain) appear on DexScreener shortly after Elon’s reply.</p></li>
+    <li><time>Dec 8 · 2:26 AM ET</time><p>CZ adds: “Donated $20,000 (through my lawyer).” He says donations go through GoFundMe, which news outlets report has passed $7.3 million. <a href="https://www.globaltimes.cn/page/202612/1375887.shtml" target="_blank" rel="noopener">Global Times</a></p></li>
+  </ol>
+  <p class="notice" style="margin-top:18px">What we could not confirm: the size or date of any donation by Elon Musk (his post says only “I will too”), and any post by CZ or Elon that mentions $ALM. A long “statement” with a “$2 million donation” attributed to Musk has circulated; we found no such post by him and do not use it.</p>
+  <p style="margin-top:18px"><a class="btn ghost" href="https://www.gofundme.com/f/help-liang-jiecais-family-after-the-brutal-brooklyn-subway" target="_blank" rel="noopener">Support the family directly · GoFundMe</a> <span class="notice" style="display:block;margin-top:8px">Organized by Liang’s cousin Jimmy Wu, as reported by the New York Post. Please give to the family directly rather than to any token.</span></p>
+</div></section>
+
+<section id="voices" class="band"><div class="wrap">
+  <h2>Voices <span>that Carried It</span></h2>
+  <p class="sub">Posts by CZ and Elon Musk about the Liang family, embedded live from X</p>
+  <div class="grid">
+    <div class="tcard wide"><div class="lab"><b>CZ</b> · The post that started the donation wave · Dec 8</div>
+      <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p lang="en" dir="ltr">Liang Jie Cai should have made it home safely; I’m donating in his memory to support his wife, 11-year-old son and 75-year-old mother, who depended on him, and I hope those responsible for his death are held fully accountable.</p>&mdash; CZ 🔶 BNB (@cz_binance) <a href="https://twitter.com/cz_binance/status/2130168915754156081">December 8, 2026</a></blockquote></div>
+    <div class="tcard"><div class="lab"><b>Elon Musk</b> · “I will too” · Dec 8</div>
+      <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true"><p lang="en" dir="ltr">@cz_binance I will too</p>&mdash; Elon Musk (@elonmusk) <a href="https://twitter.com/elonmusk/status/2130178708506132830">December 8, 2026</a></blockquote></div>
+    <div class="tcard"><div class="lab"><b>CZ</b> · Follow-up: the donation · Dec 8</div>
+      <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p lang="en" dir="ltr">Donated $20,000 (through my lawyer).</p>&mdash; CZ 🔶 BNB (@cz_binance) <a href="https://twitter.com/cz_binance/status/2130202285020192879">December 8, 2026</a></blockquote></div>
+    <div class="tcard"><div class="lab"><b>CZ</b> · 🤝 to Elon · Dec 8</div>
+      <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true"><p lang="und" dir="ltr">@elonmusk 🤝</p>&mdash; CZ 🔶 BNB (@cz_binance) <a href="https://twitter.com/cz_binance/status/2130214402054103146">December 8, 2026</a></blockquote></div>
+    <div class="tcard"><div class="lab"><b>Elon Musk</b> · Replies “Yes” to “Chinese lives matter” · Dec 4</div>
+      <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true"><p lang="en" dir="ltr">@HeidiBriones Yes</p>&mdash; Elon Musk (@elonmusk) <a href="https://twitter.com/elonmusk/status/2129034874950693114">December 4, 2026</a></blockquote></div>
+    <div class="tcard"><div class="lab"><b>Elon Musk</b> reposted · Daily Mail report · Dec 4</div>
+      <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p lang="en" dir="ltr">Chinese chef, 42, dies after being beaten to a pulp by boys aged 12 and 17 and girl aged 15 on NYC subway</p>&mdash; Daily Mail US (@Daily_MailUS) <a href="https://twitter.com/Daily_MailUS/status/2128944874279809036">December 4, 2026</a></blockquote></div>
+    <div class="tcard"><div class="lab"><b>Elon Musk</b> reposted · “Immigrants taking the subway back home” · Dec 4</div>
+      <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p lang="en" dir="ltr">They were both immigrants taking the subway back home after working long shifts at a restaurant</p>&mdash; Visegrád 24 (@visegrad24) <a href="https://twitter.com/visegrad24/status/2129013588148863008">December 4, 2026</a></blockquote></div>
+    <div class="tcard"><div class="lab"><b>The march</b> · “Asian Lives Matter” in NYC · Dec 5</div>
+      <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p lang="en" dir="ltr">Thousands of Asians marched today for an "Asian Lives Matter" protest in NYC<br><br>Not a single store was looted</p>&mdash; End Wokeness (@EndWokeness) <a href="https://twitter.com/EndWokeness/status/2129369782915113116">December 5, 2026</a></blockquote></div>
+  </div>
+  <p class="notice" style="margin-top:20px">Posts are shown exactly as published on X. They are about the Liang family’s tragedy and fundraising. Neither CZ nor Elon Musk has endorsed $ALM in anything we found, and $ALM is not affiliated with either of them.</p>
+</div></section>
+
+<section id="token"><div class="wrap">
+  <h2>Token <span>Info</span></h2>
+  <p class="sub">Read directly from the BNB Chain contract</p>
+  <div class="cards">
+    <div class="card"><div class="k">Name</div><div class="v">Asian Lives Matter</div></div>
+    <div class="card"><div class="k">Ticker</div><div class="v">$ALM</div></div>
+    <div class="card"><div class="k">Chain</div><div class="v">BNB Smart Chain (BSC)</div></div>
+    <div class="card"><div class="k">Total supply</div><div class="v">1,000,000,000</div></div>
+    <div class="card"><div class="k">Decimals</div><div class="v">18</div></div>
+  </div>
+  <div class="ca">
+    <strong style="color:var(--gold)">CA</strong>
+    <code id="ca">0x435d3b5ae24181a5a0423c7c22ccdb0e66967777</code>
+    <button class="btn primary" id="copy">Copy</button>
+  </div>
+  <p class="notice" style="margin-top:14px">Always verify the contract address above against the chart link before buying. Price, market cap and liquidity change constantly — check the live chart rather than trusting any static number.</p>
+</div></section>
+
+<section id="buy" class="band"><div class="wrap">
+  <h2>How to <span>Buy</span></h2>
+  <p class="sub">Four steps</p>
+  <div class="steps">
+    <div class="step"><h3>Get a wallet</h3><p>Install MetaMask, Trust Wallet or any wallet that supports BNB Smart Chain, and switch to the BSC network.</p></div>
+    <div class="step"><h3>Fund with BNB or USDT</h3><p>Buy BNB on an exchange and withdraw it to your wallet on the BSC network (keep a little BNB for gas).</p></div>
+    <div class="step"><h3>Open a DEX</h3><p>Go to <a href="https://pancakeswap.finance/swap?chain=bsc&outputCurrency=0x435d3b5ae24181a5a0423c7c22ccdb0e66967777" target="_blank" rel="noopener"><u>PancakeSwap</u></a> and connect your wallet. The contract is pre-filled from our link — double-check it matches the CA.</p></div>
+    <div class="step"><h3>Swap for $ALM</h3><p>Enter an amount, review the slippage and price impact, and confirm the swap. Welcome to the march.</p></div>
+  </div>
+</div></section>
+
+<section id="links"><div class="wrap">
+  <h2>Links</h2><p class="sub">Charts, explorer and the posts</p>
+  <div class="links">
+    <a class="btn primary" href="https://x.com/cz_binance/status/2130168915754156081" target="_blank" rel="noopener">𝕏 CZ’s post</a>
+    <a class="btn ghost" href="https://x.com/elonmusk/status/2130178708506132830" target="_blank" rel="noopener">𝕏 Elon’s reply</a>
+    <a class="btn ghost" href="https://x.com/EndWokeness/status/2129369782915113116" target="_blank" rel="noopener">𝕏 March post</a>
+    <a class="btn ghost" href="https://gmgn.ai/bsc/token/0x435d3b5ae24181a5a0423c7c22ccdb0e66967777" target="_blank" rel="noopener">GMGN</a>
+    <a class="btn ghost" href="https://dexscreener.com/bsc/0xdfc4fd98d66821d2c22baf9c7fcbf6e7f47b7897" target="_blank" rel="noopener">DexScreener</a>
+    <a class="btn ghost" href="https://pancakeswap.finance/swap?chain=bsc&outputCurrency=0x435d3b5ae24181a5a0423c7c22ccdb0e66967777" target="_blank" rel="noopener">PancakeSwap</a>
+    <a class="btn ghost" href="https://bscscan.com/token/0x435d3b5ae24181a5a0423c7c22ccdb0e66967777" target="_blank" rel="noopener">BscScan</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>$ALM is a meme coin with no intrinsic value or expectation of financial return. This is an unofficial community fan page, not financial advice, and is not affiliated with Liang’s family, CZ, Elon Musk or @EndWokeness. Mentions of their posts do not imply endorsement of this token. Crypto is risky — do your own research.</p>
+  <p>© 2026 $ALM community</p>
+</div></footer>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<div id="toast">Contract copied!</div>
+<script>
+const ca=document.getElementById('ca').textContent.trim(),t=document.getElementById('toast');
+document.getElementById('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(ca)}catch(e){const r=document.createRange();r.selectNode(document.getElementById('ca'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')}
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)};
+</script>
+</body></html>

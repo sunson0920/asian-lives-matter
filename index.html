@@ -2,206 +2,824 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ALM — Asian Lives Matter ($ALM) on BNB Chain</title>
-<meta name="description" content="$ALM — Asian Lives Matter. A community meme coin on BNB Chain born from the Liang Jie Cai (Jacky Liang) tragedy, the Brooklyn Bridge march, and a worldwide wave of support.">
-<meta property="og:title" content="$ALM — Asian Lives Matter">
-<meta property="og:description" content="Remembering Liang Jie Cai. A fist of Asian flags. A meme coin on BNB Chain.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Asian Lives Matter ($ALM) | Many flags. One fist.</title>
+<meta name="description" content="$ALM is a community memecoin for Liang Jie Cai, 'Jacky', and everyone who rides home on the late train. Many flags. One fist. Everybody gets home.">
+<meta name="theme-color" content="#730007">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Asian Lives Matter ($ALM)">
+<meta property="og:description" content="Many flags. One fist. Everybody gets home. A community memecoin, not affiliated with the family, CZ or Elon.">
 <meta property="og:image" content="og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.png">
+<meta name="twitter:image" content="og.jpg">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fist-sticker.webp" as="image">
 <style>
-:root{--red:#b00d14;--deep:#4a0509;--ink:#1a0204;--gold:#f6c453;--gold2:#c8921a;--cream:#fff6e6}
+@font-face{font-family:Anton;src:url(anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;src:url(archivo-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Archivo;src:url(archivo-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Archivo;src:url(archivo-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:SpaceMono;src:url(spacemono-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --deep:#730007; --red:#d4101c; --red2:#ef2b36; --ink:#14070a; --yellow:#ffd23f; --yellow2:#ffe88a;
+  --cream:#fff2d6; --white:#fff; --green:#25d366;
+  --D:Anton,Impact,"Arial Narrow",sans-serif; --B:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif; --M:SpaceMono,ui-monospace,Menlo,monospace;
+  --pad:clamp(18px,5vw,56px); --sh:6px 6px 0 var(--ink);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--ink);color:var(--cream);line-height:1.6;overflow-x:hidden}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{background:var(--deep);color:var(--cream);font:400 17px/1.6 var(--B);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-nav{position:sticky;top:0;z-index:20;background:rgba(26,2,4,.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(246,196,83,.2)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.04em;text-decoration:none}
-.brand img{width:32px;height:32px;border-radius:50%;border:2px solid var(--gold)}
-nav ul{display:flex;gap:22px;list-style:none;font-size:.9rem;font-weight:600}
-nav ul a{text-decoration:none;opacity:.85}nav ul a:hover{opacity:1;color:var(--gold)}
-.btn{display:inline-block;padding:12px 24px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid var(--gold);transition:.2s;cursor:pointer;font-size:1rem;font-family:inherit}
-.btn.primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#2b0507}
-.btn.primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(246,196,83,.35)}
-.btn.ghost{background:transparent;color:var(--gold)}.btn.ghost:hover{background:rgba(246,196,83,.12)}
-.hero{position:relative;text-align:center;padding:0 0 60px;background:radial-gradient(ellipse at 50% 0,#8a0c12 0,var(--deep) 55%,var(--ink) 100%)}
-.hero .banner{width:100%;max-height:420px;object-fit:cover;display:block;mask-image:linear-gradient(#000 75%,transparent)}
-.hero h1{font-size:clamp(2.6rem,9vw,5.5rem);font-weight:900;line-height:1;margin-top:-10px;background:linear-gradient(180deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .tag{font-size:clamp(1rem,3vw,1.4rem);letter-spacing:.35em;text-transform:uppercase;margin:10px 0 18px;color:var(--gold)}
-.hero p.lead{max-width:640px;margin:0 auto 26px;opacity:.9;font-size:1.1rem}
-.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-section{padding:70px 0}
-h2{font-size:clamp(1.7rem,5vw,2.4rem);font-weight:900;margin-bottom:8px}
-h2 span{color:var(--gold)}
-.sub{opacity:.7;margin-bottom:30px}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
-.about img{width:100%;max-width:380px;justify-self:center;border-radius:24px;border:3px solid var(--gold);box-shadow:0 0 60px rgba(176,13,20,.7)}
-.quote{margin-top:18px;border-left:4px solid var(--gold);background:rgba(255,255,255,.05);padding:16px 18px;border-radius:0 12px 12px 0;font-size:1rem}
-.quote cite{display:block;margin-top:8px;font-size:.85rem;opacity:.7;font-style:normal}
-.band{background:linear-gradient(180deg,var(--deep),var(--ink))}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:rgba(255,255,255,.05);border:1px solid rgba(246,196,83,.25);border-radius:18px;padding:22px}
-.card .k{font-size:.78rem;text-transform:uppercase;letter-spacing:.15em;color:var(--gold);margin-bottom:6px}
-.card .v{font-size:1.35rem;font-weight:800;word-break:break-word}
-.ca{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:rgba(0,0,0,.4);border:1px dashed var(--gold);border-radius:16px;padding:14px 16px}
-.ca code{flex:1;min-width:240px;font-size:.95rem;word-break:break-all;color:var(--gold)}
-.ca button{padding:9px 20px}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.step{position:relative;background:rgba(255,255,255,.05);border-radius:18px;padding:26px 22px 22px;border:1px solid rgba(255,255,255,.1)}
-.step::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:20px;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#2b0507;font-weight:900;display:grid;place-items:center}
-.step h3{margin-bottom:6px}.step p{opacity:.8;font-size:.95rem}
-.links{display:flex;flex-wrap:wrap;gap:12px}
-.notice{font-size:.82rem;opacity:.6;max-width:760px}
-footer{border-top:1px solid rgba(246,196,83,.2);padding:34px 0;text-align:center;font-size:.85rem;opacity:.85}
-footer p+p{margin-top:8px;opacity:.7}
-#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,100px);background:var(--gold);color:#2b0507;padding:10px 22px;border-radius:999px;font-weight:800;transition:.3s;z-index:50}
-#toast.show{transform:translate(-50%,0)}
-.tl-title{margin:48px 0 18px;font-size:1.4rem;color:var(--gold)}
-.timeline{list-style:none;border-left:2px solid rgba(246,196,83,.4);margin-left:8px;padding-left:24px}
-.timeline li{position:relative;margin-bottom:18px}
-.timeline li::before{content:"";position:absolute;left:-32px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(246,196,83,.2)}
-.timeline time{display:block;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
-.timeline p{opacity:.9;font-size:.97rem}.timeline a{color:var(--gold)}
-.grid{columns:2 340px;column-gap:18px}
-.tcard{break-inside:avoid;margin-bottom:18px;background:rgba(255,255,255,.04);border:1px solid rgba(246,196,83,.25);border-radius:18px;padding:14px 14px 4px}
-.tcard .lab{font-size:.82rem;margin:0 4px 10px;opacity:.85}.tcard .lab b{color:var(--gold)}
-.tcard .twitter-tweet{margin:0 auto!important}
-.grid .wide{column-span:all}
-.about+.tl-title{margin-top:56px}
-@media(max-width:760px){.about{grid-template-columns:1fr}nav ul{display:none}section{padding:50px 0}}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--yellow2);outline-offset:3px}
+section,footer{position:relative;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+.progress{position:fixed;top:0;left:0;right:0;height:5px;z-index:80;background:var(--yellow);border-bottom:2px solid var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+
+/* ---------- chunky type ---------- */
+.chunk{font-family:var(--D);font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.01em;
+  color:var(--cream);-webkit-text-stroke:.045em var(--ink);paint-order:stroke fill;text-shadow:.05em .06em 0 var(--ink)}
+.chunk.y{color:var(--yellow)} .chunk.r{color:var(--red2)}
+.kick{font:700 12px/1 var(--M);letter-spacing:.14em;text-transform:uppercase}
+.tag{display:inline-block;font:700 12px/1 var(--M);letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;background:var(--yellow);color:var(--ink);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:rotate(-2deg)}
+.sh{margin-bottom:34px}
+.sh .tag{margin-bottom:16px}
+.sh h2{font-size:clamp(44px,10.5vw,104px)}
+.sh p.sub{margin-top:16px;max-width:620px;font-size:18px;opacity:.92}
+
+/* ---------- buttons ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;
+  font:400 21px/1 var(--D);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap;
+  background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink);
+  transition:transform .14s cubic-bezier(.3,1.6,.5,1),box-shadow .14s;transform:rotate(var(--r,0deg))}
+.btn:hover{transform:translate(-2px,-3px) rotate(calc(var(--r,0deg) * -1 - 1deg)) scale(1.04);box-shadow:8px 9px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.red{background:var(--red2);color:var(--cream)}
+.btn.dark{background:var(--ink);color:var(--yellow);border-color:var(--yellow);box-shadow:5px 5px 0 var(--yellow)}
+.btn.dark:hover{box-shadow:8px 9px 0 var(--yellow)}
+.btn.sm{min-height:42px;padding:0 16px;font-size:17px;box-shadow:3px 3px 0 var(--ink);border-radius:11px}
+.btn.lg{min-height:64px;padding:0 32px;font-size:26px}
+.btn .chip{font:700 10px/1 var(--M);letter-spacing:.08em;background:var(--ink);color:var(--yellow);padding:5px 7px;border-radius:6px;transform:rotate(3deg)}
+.btn.is-soon{cursor:not-allowed;filter:saturate(.7)}
+.btn.is-soon .chip{background:var(--red2);color:var(--cream)}
+.btn svg{width:20px;height:20px;fill:currentColor;flex:none}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-7px) rotate(-2deg)}40%,80%{transform:translateX(7px) rotate(2deg)}}
+
+/* ---------- CA pill ---------- */
+.ca{display:inline-flex;align-items:center;gap:10px;max-width:100%;min-height:54px;padding:6px 6px 6px 14px;background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink);transform:rotate(1deg);transition:transform .14s}
+.ca:hover{transform:rotate(-1deg) scale(1.02)}
+.ca small{font:700 11px/1 var(--M);background:var(--ink);color:var(--yellow);padding:5px 6px;border-radius:5px}
+.ca code{font:700 15px/1 var(--M);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ca .cp{font:400 16px/1 var(--D);letter-spacing:.08em;background:var(--yellow);border:2.5px solid var(--ink);border-radius:9px;padding:9px 12px}
+.ca.soon code{color:var(--red)}
+
+/* ---------- header ---------- */
+.bar{position:fixed;top:5px;left:0;right:0;z-index:70;background:rgba(115,0,7,.92);backdrop-filter:blur(8px);border-bottom:3px solid var(--ink)}
+.bar .in{display:flex;align-items:center;gap:12px;height:62px;max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 28px/1 var(--D);letter-spacing:.04em;margin-right:auto}
+.brand img{width:42px;height:42px;border-radius:50%;border:3px solid var(--ink);box-shadow:2px 2px 0 var(--ink);transition:transform .4s}
+.brand:hover img{transform:rotate(360deg)}
+.nav{display:none;gap:4px}
+.nav a{font:700 12px/1 var(--M);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:10px 11px;border-radius:8px}
+.nav a:hover{background:var(--yellow);color:var(--ink)}
+.ico-btn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:11px;box-shadow:3px 3px 0 var(--ink);transition:transform .14s}
+.ico-btn:hover{transform:translate(-1px,-2px) rotate(-6deg)}
+.ico-btn svg{width:18px;height:18px;fill:currentColor}
+.burger{display:inline-flex;flex-direction:column;gap:5px;justify-content:center;align-items:center;width:42px;height:42px;background:var(--yellow);border:3px solid var(--ink);border-radius:11px;box-shadow:3px 3px 0 var(--ink)}
+.burger span{width:20px;height:3px;background:var(--ink);border-radius:2px;transition:.2s}
+.bar.open .burger span:first-child{transform:translateY(4px) rotate(45deg)}
+.bar.open .burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.bar.open .nav{display:flex;flex-direction:column;position:absolute;top:62px;left:0;right:0;background:var(--deep);padding:14px var(--pad) 20px;border-bottom:3px solid var(--ink)}
+.bar.open .nav a{font-size:15px;padding:14px 10px;border-bottom:1px dashed rgba(255,242,214,.25)}
+.bar .soc{display:none;gap:8px}
+@media(min-width:960px){.nav{display:flex}.burger{display:none}.bar .soc{display:flex}}
+
+/* ---------- hero ---------- */
+.hero{overflow:clip;padding:118px 0 90px;background:var(--deep);isolation:isolate;border-bottom:4px solid var(--ink)}
+.hero::before{content:"";position:absolute;left:50%;top:44%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;z-index:-3;
+  background:repeating-conic-gradient(from 0deg,rgba(239,43,54,.55) 0 7deg,rgba(115,0,7,0) 7deg 15deg);animation:spin 90s linear infinite;
+  -webkit-mask:radial-gradient(circle,#000 0,#000 8%,transparent 38%);mask:radial-gradient(circle,#000 0,#000 8%,transparent 38%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(rgba(0,0,0,.28) 1.5px,transparent 1.6px) 0 0/14px 14px;opacity:.55}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flags{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.flags i{position:absolute;bottom:-60px;width:34px;height:22px;border:2px solid var(--ink);border-radius:3px;animation:rise linear infinite;opacity:.9}
+@keyframes rise{from{transform:translateY(0) rotate(0)}to{transform:translateY(-110vh) rotate(var(--rot,200deg))}}
+.hero .grid{display:grid;gap:34px;align-items:center}
+.hero h1{font-size:clamp(76px,27vw,150px);transform:rotate(-3deg);transform-origin:left center;margin:18px 0 22px}
+.hero h1 span{display:block;transition:transform .2s cubic-bezier(.3,1.7,.5,1)}
+.hero h1 span:hover{transform:translateX(10px) rotate(2deg) scale(1.03)}
+.hero h1 .dot{display:inline;color:var(--yellow)}
+.hero .lede{font-size:clamp(18px,4.6vw,22px);font-weight:600;max-width:520px}
+.hero .lede b{background:var(--yellow);color:var(--ink);padding:0 6px;border-radius:5px}
+.cta{display:flex;flex-wrap:wrap;gap:16px 14px;margin-top:28px;align-items:center}
+.fist-wrap{position:relative;display:grid;place-items:center;min-height:380px}
+.blob{position:absolute;width:min(86vw,440px);aspect-ratio:1;background:var(--yellow);border:5px solid var(--ink);border-radius:50% 46% 54% 48%/48% 52% 46% 54%;box-shadow:10px 10px 0 var(--ink);animation:morph 9s ease-in-out infinite}
+.blob::after{content:"";position:absolute;inset:14px;border:3px dashed var(--ink);border-radius:inherit;opacity:.35}
+@keyframes morph{50%{border-radius:46% 54% 44% 56%/56% 44% 56% 44%;transform:rotate(4deg)}}
+.fist{position:relative;width:min(62vw,300px);animation:float 4.2s ease-in-out infinite;filter:drop-shadow(8px 10px 0 rgba(20,7,10,.9));cursor:pointer;transition:transform .2s}
+.fist:active{transform:scale(.94) rotate(-4deg)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-16px) rotate(3deg)}}
+.badge{position:absolute;right:-2px;top:-6px;width:128px;height:128px;z-index:3}
+.badge svg{width:100%;height:100%;animation:spin 14s linear infinite}
+.badge .core{position:absolute;inset:30px;display:grid;place-items:center;background:var(--red2);color:var(--cream);border:3px solid var(--ink);border-radius:50%;font:400 22px/1 var(--D)}
+.fist-wrap .badge{right:0}
+.sticker{position:absolute;z-index:3;font:400 18px/1 var(--D);letter-spacing:.05em;text-transform:uppercase;padding:9px 13px;border:3px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--ink);animation:bob 3.6s ease-in-out infinite}
+.sticker.a{left:-4px;bottom:46px;background:var(--cream);color:var(--ink);--tr:-8deg}
+.sticker.b{right:6px;bottom:6px;background:var(--red2);color:var(--cream);--tr:6deg;animation-delay:-1.6s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--tr,0))}50%{transform:translateY(-8px) rotate(calc(var(--tr,0) + 3deg))}}
+@media(min-width:900px){
+  .hero{padding:140px 0 110px}
+  .hero .grid{grid-template-columns:1.15fr .85fr}
+  .hero h1{font-size:clamp(110px,12.2vw,190px)}
+  .fist{width:340px}
+  .fist-wrap{min-height:560px}
+  .badge{width:150px;height:150px}.badge .core{inset:36px;font-size:26px}
+  .sticker{font-size:22px}
+}
+
+/* ---------- marquee ---------- */
+.tapes{position:relative;height:150px;margin:-2px 0;z-index:5;overflow:hidden;background:var(--ink)}
+.tape{position:absolute;left:-5%;width:110%;overflow:hidden;border-block:4px solid var(--ink);padding:10px 0}
+.tape.t1{top:18px;background:var(--yellow);color:var(--ink);transform:rotate(-2deg)}
+.tape.t2{top:70px;background:var(--cream);color:var(--ink);transform:rotate(1.6deg)}
+.tape.t2 .it{color:var(--red)}
+.track{display:flex;width:max-content;animation:scroll 32s linear infinite}
+.t2 .track{animation-direction:reverse;animation-duration:38s}
+.tape:hover .track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.it{display:flex;align-items:center;gap:22px;padding-right:22px;font:400 30px/1 var(--D);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.st{width:20px;height:20px;background:currentColor;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%);flex:none;animation:spin 6s linear infinite}
+
+/* ---------- story ---------- */
+.story{background:var(--cream);color:var(--ink);padding:90px 0 100px;border-bottom:4px solid var(--ink)}
+.story::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(20,7,10,.13) 1.4px,transparent 1.5px) 0 0/16px 16px;pointer-events:none}
+.story .chunk{color:var(--red2)}
+.story .sh .tag{background:var(--ink);color:var(--yellow)}
+.who{display:grid;gap:26px;margin-bottom:56px;position:relative}
+.case{background:var(--white);border:4px solid var(--ink);border-radius:18px;box-shadow:9px 9px 0 var(--ink);padding:22px;transform:rotate(-1.5deg)}
+.case .top{display:flex;align-items:center;gap:14px;border-bottom:3px dashed var(--ink);padding-bottom:16px;margin-bottom:14px}
+.case .top img{width:76px;height:76px;border-radius:12px;border:3px solid var(--ink);object-fit:cover}
+.case h3{font:400 40px/.95 var(--D);text-transform:uppercase}
+.case h3 small{display:block;font:700 12px/1 var(--M);letter-spacing:.12em;color:var(--red);margin-top:8px}
+.case dl{display:grid;gap:10px}
+.case dl div{display:grid;grid-template-columns:92px 1fr;gap:10px;font-size:16px;line-height:1.4}
+.case dt{font:700 11px/1.5 var(--M);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.case dd{font-weight:600}
+.copy p{font-size:19px;margin-bottom:16px;max-width:620px}
+.copy p b{background:var(--yellow);padding:0 5px;border-radius:4px}
+.quote{margin-top:22px;padding:20px 22px;background:var(--ink);color:var(--cream);border-radius:16px;box-shadow:6px 6px 0 var(--red2);transform:rotate(1deg);max-width:620px}
+.quote p{font:400 24px/1.25 var(--D);letter-spacing:.02em;margin:0}
+.quote cite{display:block;margin-top:10px;font:700 11px/1.4 var(--M);letter-spacing:.08em;text-transform:uppercase;color:var(--yellow)}
+@media(min-width:900px){.who{grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}}
+
+.tl{position:relative;display:grid;gap:22px;list-style:none;padding-left:0}
+.ev{position:relative;background:var(--white);border:3.5px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);padding:20px 20px 18px;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.ev:nth-child(odd){transform:rotate(-.8deg)}.ev:nth-child(even){transform:rotate(.8deg)}
+.ev:hover{transform:rotate(0) translateY(-5px) scale(1.015)}
+.ev time{display:inline-block;font:400 22px/1 var(--D);letter-spacing:.05em;background:var(--red2);color:var(--cream);padding:8px 12px;border:3px solid var(--ink);border-radius:8px;box-shadow:3px 3px 0 var(--ink);margin:-36px 0 12px -6px;transform:rotate(-3deg)}
+.ev time small{font:700 10px/1 var(--M);display:block;letter-spacing:.1em;margin-top:4px;color:var(--yellow2)}
+.ev h3{font:400 30px/1 var(--D);text-transform:uppercase;margin-bottom:8px}
+.ev p{font-size:16px;line-height:1.5}
+.ev .src{margin-top:10px;font:700 11px/1.6 var(--M);letter-spacing:.06em;text-transform:uppercase}
+.ev .src a{color:var(--red);margin-right:10px}
+.ev.black{background:var(--ink);color:var(--cream)}
+.ev.black time{background:var(--cream);color:var(--ink)}
+.ev.black time small{color:var(--red)}
+.ev.black .src a{color:var(--yellow)}
+.ev.gold{background:var(--yellow)}
+.ev.gold .src a{color:var(--ink)}
+.tl{padding-top:30px}
+@media(min-width:900px){.tl{grid-template-columns:repeat(6,1fr);gap:34px 24px;padding-top:34px}
+  .ev:nth-child(1),.ev:nth-child(2),.ev:nth-child(3){grid-column:span 2}
+  .ev:nth-child(4),.ev:nth-child(5){grid-column:span 3}}
+.notes{margin-top:44px;display:grid;gap:18px}
+.note{border:3px dashed var(--ink);border-radius:16px;padding:20px 22px;background:rgba(255,210,63,.35)}
+.note h4{font:400 24px/1 var(--D);text-transform:uppercase;margin-bottom:8px}
+.note p{font-size:16px;line-height:1.55}
+.note a{font-weight:800;text-decoration-thickness:2px}
+@media(min-width:900px){.notes{grid-template-columns:1fr 1fr}}
+
+/* ---------- voices ---------- */
+.voices{background:var(--ink);padding:90px 0 100px;border-bottom:4px solid var(--ink)}
+.voices::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,210,63,.12) 1.5px,transparent 1.6px) 0 0/18px 18px;pointer-events:none}
+.voices h2{color:var(--yellow);-webkit-text-stroke:.045em var(--red);text-shadow:.05em .06em 0 var(--red)}
+.voices .sh .tag{background:var(--red2);color:var(--cream)}
+.vgrid{position:relative;display:grid;gap:34px 24px;align-items:start}
+.vcol{display:contents}
+.vcard{position:relative;padding:22px 12px 6px;background:#1c0b0f;border:3px solid var(--yellow);border-radius:18px;box-shadow:7px 7px 0 var(--red2);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.vcard:nth-child(odd){transform:rotate(-.7deg)}.vcard:nth-child(even){transform:rotate(.7deg)}
+.vcard:hover{transform:rotate(0) translateY(-5px)}
+.vcard .lab{position:absolute;top:-17px;left:14px;z-index:2;font:400 16px/1 var(--D);letter-spacing:.06em;text-transform:uppercase;padding:8px 11px;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:8px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-2deg)}
+.vcard.cz .lab{background:#f0b90b}
+.vcard.el .lab{background:var(--cream)}
+.vcard.mc .lab{background:var(--red2);color:var(--cream)}
+.vcard .twitter-tweet{margin:0 auto!important}
+.vcard blockquote.twitter-tweet{font:400 16px/1.45 var(--B);color:var(--cream);padding:6px 10px 16px;border:0}
+.vcard blockquote.twitter-tweet p{margin-bottom:10px}
+.vcard blockquote.twitter-tweet a{color:var(--yellow)}
+.vnote{margin-top:50px;display:flex;gap:14px;align-items:flex-start;padding:18px 20px;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--red2);font-weight:600;font-size:16px;line-height:1.5;max-width:900px}
+.vnote b{font:400 22px/1 var(--D);text-transform:uppercase;display:block;margin-bottom:4px}
+@media(min-width:760px){.vgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.vgrid{grid-template-columns:repeat(3,1fr)}.vcol{display:flex;flex-direction:column;gap:34px}}
+
+/* ---------- raise ---------- */
+.raise{background:var(--yellow);color:var(--ink);padding:80px 0;border-bottom:4px solid var(--ink);text-align:center;overflow:hidden}
+.raise::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(20,7,10,.07) 0 14px,transparent 14px 28px);pointer-events:none}
+.raise .chunk{color:var(--red2);font-size:clamp(46px,11vw,112px)}
+.raise p.sub{max-width:520px;margin:14px auto 28px;font-weight:600;font-size:18px}
+.rbtn{position:relative;display:inline-grid;place-items:center;width:min(70vw,250px);aspect-ratio:1;background:var(--red2);border:6px solid var(--ink);border-radius:50%;box-shadow:0 10px 0 var(--ink);transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent;user-select:none}
+.rbtn:active,.rbtn.down{transform:translateY(8px);box-shadow:0 2px 0 var(--ink)}
+.rbtn img{width:44%;margin-top:-14%;filter:drop-shadow(3px 4px 0 rgba(20,7,10,.8));transition:transform .15s}
+.rbtn:hover img{transform:rotate(-8deg) scale(1.08)}
+.rbtn span{position:absolute;bottom:13%;font:400 30px/1 var(--D);letter-spacing:.1em;color:var(--cream);-webkit-text-stroke:.05em var(--ink);paint-order:stroke fill}
+.rcount{margin-top:30px;font:400 clamp(40px,9vw,72px)/1 var(--D)}
+.rcount small{display:block;font:700 12px/1.4 var(--M);letter-spacing:.12em;text-transform:uppercase;margin-top:6px}
+.fly{position:fixed;z-index:90;width:54px;pointer-events:none;animation:fly 1.3s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),-70vh) rotate(var(--dr));opacity:0}}
+
+/* ---------- sign maker ---------- */
+.signs{background:var(--red);padding:90px 0;border-bottom:4px solid var(--ink);isolation:isolate}
+.signs::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(rgba(0,0,0,.2) 1.5px,transparent 1.6px) 0 0/14px 14px}
+.sgrid{display:grid;gap:40px;align-items:center}
+.sgrid .ctrl{background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);padding:22px}
+.ctrl label{display:block;font:700 12px/1 var(--M);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.ctrl input[type=text]{width:100%;font:400 24px/1 var(--D);text-transform:uppercase;letter-spacing:.04em;padding:14px;border:3px solid var(--ink);border-radius:10px;background:var(--white);color:var(--ink)}
+.sw{display:flex;gap:10px;margin:16px 0 20px;flex-wrap:wrap}
+.sw button{width:42px;height:42px;border-radius:50%;border:3px solid var(--ink);box-shadow:2px 2px 0 var(--ink);transition:transform .12s}
+.sw button:hover{transform:scale(1.15) rotate(8deg)}
+.sw button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chips button{font:700 11px/1 var(--M);letter-spacing:.06em;text-transform:uppercase;padding:9px 10px;border:2.5px solid var(--ink);border-radius:20px;background:var(--yellow);transition:transform .12s}
+.chips button:hover{transform:rotate(-3deg) scale(1.06)}
+.cv{position:relative;display:grid;place-items:center}
+.cv canvas{width:min(100%,460px);height:auto;aspect-ratio:1;border:5px solid var(--ink);border-radius:8px;box-shadow:10px 10px 0 var(--ink);transform:rotate(2deg);background:var(--cream)}
+@media(min-width:900px){.sgrid{grid-template-columns:1fr 1fr;gap:56px}}
+
+/* ---------- tokenomics ---------- */
+.token{background:var(--cream);color:var(--ink);padding:90px 0;border-bottom:4px solid var(--ink)}
+.token::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(20,7,10,.13) 1.4px,transparent 1.5px) 0 0/16px 16px;pointer-events:none}
+.token .chunk{color:var(--yellow)}
+.token .sh .tag{background:var(--red2);color:var(--cream)}
+.stats{position:relative;display:grid;gap:18px;grid-template-columns:1fr 1fr}
+.stat{background:var(--white);border:4px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);padding:18px;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.stat:nth-child(1){background:var(--yellow);grid-column:1/-1;transform:rotate(-.8deg)}
+.stat:nth-child(2){transform:rotate(1deg)}.stat:nth-child(3){transform:rotate(-1deg)}.stat:nth-child(4){transform:rotate(.6deg)}
+.stat:hover{transform:rotate(0) translateY(-5px)}
+.stat small{display:block;font:700 11px/1 var(--M);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.stat:nth-child(1) small{color:var(--ink)}
+.stat b{display:block;font:400 clamp(28px,7vw,40px)/1.05 var(--D);text-transform:uppercase;overflow-wrap:anywhere}
+.stat:nth-child(1) b{font-size:clamp(40px,13.5vw,72px);white-space:nowrap}
+.stat span{display:block;margin-top:6px;font-size:14px;line-height:1.4;font-weight:600;opacity:.8}
+.cabox{position:relative;margin-top:30px;background:var(--ink);color:var(--cream);border:4px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--red2);padding:22px;display:grid;gap:16px}
+.cabox h3{font:400 28px/1 var(--D);text-transform:uppercase;color:var(--yellow)}
+.cabox .ca{box-shadow:5px 5px 0 var(--yellow);width:100%}
+.cabox .ca code{flex:1}
+.step .ca code{flex:1}
+.cabox .row{display:flex;flex-wrap:wrap;gap:12px}
+.cabox p.warn{font-size:14px;opacity:.85}
+@media(min-width:900px){.stats{grid-template-columns:2.1fr 1fr 1fr 1fr}.stat:nth-child(1){grid-column:auto}.stat:nth-child(1) b{font-size:clamp(46px,4.9vw,70px)}}
+
+/* ---------- how to buy ---------- */
+.buy{background:var(--deep);padding:90px 0;border-bottom:4px solid var(--ink);isolation:isolate}
+.buy::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,rgba(239,43,54,.18) 0 40px,transparent 40px 80px)}
+.chainline{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding:10px 14px;background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);font:700 12px/1.3 var(--M);letter-spacing:.08em;text-transform:uppercase}
+.chainline b{font:400 20px/1 var(--D);letter-spacing:.05em;background:var(--red2);color:var(--cream);padding:5px 9px;border-radius:7px;border:2.5px solid var(--ink)}
+.steps{display:grid;gap:30px;list-style:none;margin-top:44px;counter-reset:s}
+.step{position:relative;background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:18px;box-shadow:7px 7px 0 var(--ink);padding:30px 20px 22px;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.step:nth-child(odd){transform:rotate(-1deg)}.step:nth-child(even){transform:rotate(1deg)}
+.step:hover{transform:rotate(0) translateY(-6px)}
+.step .n{position:absolute;top:-26px;left:14px;display:grid;place-items:center;width:56px;height:56px;background:var(--yellow);border:4px solid var(--ink);border-radius:50%;box-shadow:3px 3px 0 var(--ink);font:400 30px/1 var(--D);transform:rotate(-8deg)}
+.step h3{font:400 30px/1 var(--D);text-transform:uppercase;margin:6px 0 8px;color:var(--red)}
+.step p{font-size:16px;line-height:1.5}
+.step .btn,.step .ca{margin-top:14px}
+.step .ca{box-shadow:4px 4px 0 var(--ink);width:100%}
+.alts{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+.alts a{font:700 11px/1 var(--M);letter-spacing:.06em;text-transform:uppercase;padding:8px 10px;background:var(--ink);color:var(--yellow);border-radius:20px;text-decoration:none}
+.alts a:hover{background:var(--red2);color:var(--cream)}
+.soonbanner{margin-top:40px;display:flex;align-items:center;gap:16px;padding:18px 20px;background:var(--yellow);color:var(--ink);border:4px solid var(--ink);border-radius:18px;box-shadow:7px 7px 0 var(--ink);transform:rotate(-.6deg)}
+.soonbanner .pulse{flex:none;width:18px;height:18px;border-radius:50%;background:var(--red2);border:3px solid var(--ink);animation:pulse 1.3s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,43,54,.9)}100%{box-shadow:0 0 0 18px rgba(239,43,54,0)}}
+.soonbanner b{font:400 26px/1 var(--D);text-transform:uppercase;display:block}
+.soonbanner span{font-weight:600;font-size:15px}
+@media(min-width:760px){.steps{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.steps{grid-template-columns:repeat(4,1fr);gap:24px}}
+
+/* ---------- chart ---------- */
+.chart{background:var(--ink);padding:80px 0;border-bottom:4px solid var(--ink)}
+.chart iframe{width:100%;height:560px;border:4px solid var(--yellow);border-radius:16px;box-shadow:8px 8px 0 var(--red2);background:#0b0b0b}
+
+/* ---------- footer ---------- */
+.foot{background:var(--ink);padding:70px 0 46px;text-align:center;border-top:4px solid var(--yellow)}
+.foot .big{font-size:clamp(54px,14vw,150px);margin-bottom:26px}
+.foot .soc{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-bottom:34px}
+.foot .soc .btn{min-height:50px}
+.legal{max-width:760px;margin:0 auto;font-size:13px;line-height:1.6;opacity:.75}
+.legal p+p{margin-top:10px}
+.legal a{color:var(--yellow)}
+.foot .logo{width:90px;margin:0 auto 20px;border-radius:50%;border:4px solid var(--yellow);animation:float 5s ease-in-out infinite}
+
+/* ---------- misc ---------- */
+.toast{position:fixed;left:50%;bottom:22px;z-index:100;max-width:min(92vw,420px);transform:translate(-50%,140%);background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink);padding:14px 18px;font-weight:800;font-size:15px;line-height:1.35;transition:transform .35s cubic-bezier(.3,1.6,.5,1);text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.js .rv{opacity:0;transform:translateY(34px) scale(.97);transition:opacity .6s,transform .6s cubic-bezier(.2,.9,.3,1.2)}
+.js .rv.in{opacity:1;transform:none}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<nav><div class="wrap">
-  <a class="brand" href="#top"><img src="logo-512.jpg" alt="ALM logo">$ALM</a>
-  <ul><li><a href="#about">Story</a></li><li><a href="#voices">Voices</a></li><li><a href="#token">Token</a></li><li><a href="#buy">How to buy</a></li><li><a href="#links">Links</a></li></ul>
-  <a class="btn primary" style="padding:8px 18px;font-size:.9rem" href="https://pancakeswap.finance/swap?chain=bsc&outputCurrency=0x435d3b5ae24181a5a0423c7c22ccdb0e66967777" target="_blank" rel="noopener">Buy</a>
-</div></nav>
+<div class="progress" aria-hidden="true"></div>
 
-<header class="hero" id="top">
-  <img class="banner" src="banner.jpg" alt="$ALM — Asian Lives Matter: flag fist logo on red">
-  <div class="wrap">
-    <h1>ASIAN LIVES MATTER</h1>
-    <div class="tag">$ALM · BNB Chain</div>
-    <p class="lead">In memory of Liang Jie Cai, “Jacky” — a chef who should have made it home. A fist of Asian flags, a march across the Brooklyn Bridge, and a community that refused to stay silent.</p>
-    <div class="cta">
-      <a class="btn primary" href="https://pancakeswap.finance/swap?chain=bsc&outputCurrency=0x435d3b5ae24181a5a0423c7c22ccdb0e66967777" target="_blank" rel="noopener">Buy $ALM on PancakeSwap</a>
-      <a class="btn ghost" href="https://dexscreener.com/bsc/0xdfc4fd98d66821d2c22baf9c7fcbf6e7f47b7897" target="_blank" rel="noopener">Chart</a>
+<header class="bar" id="bar">
+  <div class="in">
+    <a class="brand" href="#top" aria-label="Asian Lives Matter home"><img src="logo-512.jpg" width="42" height="42" alt=""><span>$ALM</span></a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#story">Story</a><a href="#voices">Voices</a><a href="#raise">Raise</a><a href="#signs">Signs</a><a href="#token">Token</a><a href="#buy">Buy</a>
+    </nav>
+    <div class="soc">
+      <a class="ico-btn" data-social="x" href="#" target="_blank" rel="noopener" aria-label="$ALM on X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.4 8.5L23.3 22h-6.8l-5.3-7-6.1 7H2l7.9-9.1L1.5 2h7l4.8 6.4L18.9 2Zm-1.2 18h1.9L7.3 3.9H5.3L17.7 20Z"/></svg></a>
+      <a class="ico-btn" data-social="telegram" href="#" target="_blank" rel="noopener" aria-label="$ALM on Telegram"><svg viewBox="0 0 24 24"><path d="M9.04 15.9l-.38 4.2c.5 0 .72-.2 1-.46l2.4-2.3 4.97 3.64c.9.5 1.55.24 1.8-.84l3.26-15.3c.3-1.35-.5-1.88-1.4-1.55L1.4 10.7c-1.3.5-1.3 1.25-.2 1.6l4.9 1.53 11.4-7.2c.54-.35 1.03-.15.63.2z"/></svg></a>
     </div>
+    <a class="btn sm" data-link="buy" href="#buy"><span class="lbl">Buy</span><em class="chip" data-chip hidden></em></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
   </div>
 </header>
 
-<section id="about"><div class="wrap">
-  <h2>The <span>Story</span></h2>
-  <p class="sub">Why $ALM exists — every fact below is linked to a source</p>
-  <div class="about">
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="h1">
+  <div class="flags" id="flags" aria-hidden="true"></div>
+  <div class="wrap grid">
     <div>
-      <p><strong>Liang Jie Cai</strong> (known as <strong>Jacky Liang</strong>, 梁杰财) was a 42-year-old chef from Guangdong who came to New York in 2022 and worked long shifts in a Cantonese restaurant in Brooklyn to support his wife, his 11-year-old son and his 75-year-old mother in China.</p>
-      <p style="margin-top:12px">On <strong>November 25, 2026</strong> — Thanksgiving Eve — he was riding the D train home after an 11-hour shift when he was attacked by three teenagers, on the train and then on the Fort Hamilton Parkway platform in Brooklyn. He never regained consciousness and died on <strong>December 4</strong>. The city medical examiner ruled his death a homicide.</p>
-      <p style="margin-top:12px">He was <em>“a husband, a father and a community member”</em> who <em>“should’ve been able to get home,”</em> as Brooklyn District Attorney Eric Gonzalez put it. $ALM is a community tribute: a fist made of Asian flags — many nations, one fist — standing for remembrance, justice and unity.</p>
-      <blockquote class="quote">“Thousands of Asians marched today for an ‘Asian Lives Matter’ protest in NYC. Not a single store was looted.”
-      <cite>— @EndWokeness on X, Dec 5, 2026 · <a href="https://x.com/EndWokeness/status/2129369782915113116" target="_blank" rel="noopener">original post</a></cite></blockquote>
+      <span class="tag">#JusticeForJacky / $ALM</span>
+      <h1 id="h1" class="chunk"><span>Asian</span><span class="y">Lives</span><span>Matter<b class="dot">.</b></span></h1>
+      <p class="lede">Many flags. One fist. <b>Everybody gets home.</b> A loud, joyful, community-made memecoin for Jacky and everyone riding the late train.</p>
+      <div class="cta">
+        <a class="btn lg" style="--r:-2deg" data-link="buy" href="#buy"><span class="lbl">Buy $ALM</span><em class="chip" data-chip hidden></em></a>
+        <a class="btn lg dark" style="--r:1.5deg" data-link="chart" href="#chart"><span class="lbl">Chart</span><em class="chip" data-chip hidden></em></a>
+        <button class="ca soon" type="button" data-copy aria-label="Copy contract address"><small>CA</small><code data-ca-short>0xcomingsoon</code><span class="cp" data-copy-label>COPY</span></button>
+      </div>
     </div>
-    <img src="logo-512.jpg" alt="$ALM logo: fist of Asian flags">
+    <div class="fist-wrap">
+      <div class="blob" aria-hidden="true"></div>
+      <img class="fist" id="fist" src="fist-sticker.webp" width="484" height="701" alt="A raised fist made of Asian national flags">
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+          <circle cx="100" cy="100" r="98" fill="#ffd23f" stroke="#14070a" stroke-width="5"/>
+          <text font-family="Anton,Impact,sans-serif" font-size="26" fill="#14070a"><textPath href="#circ" textLength="486" lengthAdjust="spacing">MANY FLAGS ★ ONE FIST ★ </textPath></text></svg>
+        <div class="core">$ALM</div>
+      </div>
+      <span class="sticker a">We are Jacky</span>
+      <span class="sticker b">Safe ride home</span>
+    </div>
   </div>
+</section>
 
-  <h3 class="tl-title">Timeline</h3>
-  <ol class="timeline">
-    <li><time>Nov 25 · 9:20 PM ET</time><p>Liang is attacked on a northbound D train and on the Fort Hamilton Parkway platform in Brooklyn after finishing work. <a href="https://www.bbc.co.uk/news/articles/cj5y175vxe9ko" target="_blank" rel="noopener">BBC</a> · <a href="https://www.cnn.com/2026/12/07/us/liang-jie-cai-death-what-we-know" target="_blank" rel="noopener">CNN</a></p></li>
-    <li><time>Dec 4</time><p>Liang dies after nine days on life support. His family decides to donate his organs. <a href="https://en.wikipedia.org/wiki/Killing_of_Jacky_Jie_Cai_Liang" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.nbcnewyork.com/news/local/charges-in-chefs-nyc-subway-beating-death-upgraded-to-murder-as-outrage-mounts/6580631/" target="_blank" rel="noopener">NBC New York</a></p></li>
-    <li><time>Dec 4 · online</time><p>The case spreads on X. A post reading “Chinese lives matter” is answered by Elon Musk with “Yes”; he also reposts coverage of the case. See the posts below.</p></li>
-    <li><time>Dec 5</time><p>The medical examiner rules the death a homicide. Thousands rally in downtown Brooklyn, cross the Brooklyn Bridge and gather near City Hall chanting “Justice for Jacky.” <a href="https://www.globaltimes.cn/page/202612/1375887.shtml" target="_blank" rel="noopener">Global Times</a> · <a href="https://www.cnn.com/2026/12/07/us/liang-jie-cai-death-what-we-know" target="_blank" rel="noopener">CNN</a></p></li>
-    <li><time>Dec 5 · 7:18 PM ET</time><p>@EndWokeness posts video of the “Asian Lives Matter” march in NYC. It passes 4.6 million views.</p></li>
-    <li><time>Dec 5 · ~10:31 PM ET</time><p>The earliest $ALM liquidity pool listed on DexScreener is created on BNB Chain (pool creation time per DexScreener).</p></li>
-    <li><time>Dec 7</time><p>A Brooklyn grand jury indicts the 17-year-old suspect for murder; the 13-year-old faces a murder charge in family court. <a href="https://www.foxnews.com/us/brooklyn-chef-jacky-liang-subway-beating-suspect-faces-upgraded-murder-charge" target="_blank" rel="noopener">Fox News</a> · <a href="https://www.nbcnewyork.com/news/local/charges-in-chefs-nyc-subway-beating-death-upgraded-to-murder-as-outrage-mounts/6580631/" target="_blank" rel="noopener">NBC New York</a></p></li>
-    <li><time>Dec 8 · 12:13 AM ET</time><p><strong>CZ</strong> posts that he is donating in Liang’s memory to support his wife, son and mother.</p></li>
-    <li><time>Dec 8 · 12:52 AM ET</time><p><strong>Elon Musk</strong> replies to CZ: “I will too.” <a href="https://www.newsweek.com/entertainment/celebrities-donate-nyc-subway-victim-family-12803969" target="_blank" rel="noopener">Newsweek</a></p></li>
-    <li><time>Dec 8 · ~1:00 AM ET</time><p>New $ALM pools (PancakeSwap v3 and Uniswap v4 on BNB Chain) appear on DexScreener shortly after Elon’s reply.</p></li>
-    <li><time>Dec 8 · 2:26 AM ET</time><p>CZ adds: “Donated $20,000 (through my lawyer).” He says donations go through GoFundMe, which news outlets report has passed $7.3 million. <a href="https://www.globaltimes.cn/page/202612/1375887.shtml" target="_blank" rel="noopener">Global Times</a></p></li>
-  </ol>
-  <p class="notice" style="margin-top:18px">What we could not confirm: the size or date of any donation by Elon Musk (his post says only “I will too”), and any post by CZ or Elon that mentions $ALM. A long “statement” with a “$2 million donation” attributed to Musk has circulated; we found no such post by him and do not use it.</p>
-  <p style="margin-top:18px"><a class="btn ghost" href="https://www.gofundme.com/f/help-liang-jiecais-family-after-the-brutal-brooklyn-subway" target="_blank" rel="noopener">Support the family directly · GoFundMe</a> <span class="notice" style="display:block;margin-top:8px">Organized by Liang’s cousin Jimmy Wu, as reported by the New York Post. Please give to the family directly rather than to any token.</span></p>
-</div></section>
+<div class="tapes" aria-hidden="true">
+  <div class="tape t1"><div class="track" data-tape="Justice for Jacky|Many flags one fist|Safe ride home|Say his name|Love not hate|$ALM"></div></div>
+  <div class="tape t2"><div class="track" data-tape="We are Jacky|Everybody gets home|Loud together|Not going quiet|Get home safe fren|$ALM"></div></div>
+</div>
 
-<section id="voices" class="band"><div class="wrap">
-  <h2>Voices <span>that Carried It</span></h2>
-  <p class="sub">Posts by CZ and Elon Musk about the Liang family, embedded live from X</p>
-  <div class="grid">
-    <div class="tcard wide"><div class="lab"><b>CZ</b> · The post that started the donation wave · Dec 8</div>
-      <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p lang="en" dir="ltr">Liang Jie Cai should have made it home safely; I’m donating in his memory to support his wife, 11-year-old son and 75-year-old mother, who depended on him, and I hope those responsible for his death are held fully accountable.</p>&mdash; CZ 🔶 BNB (@cz_binance) <a href="https://twitter.com/cz_binance/status/2130168915754156081">December 8, 2026</a></blockquote></div>
-    <div class="tcard"><div class="lab"><b>Elon Musk</b> · “I will too” · Dec 8</div>
-      <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true"><p lang="en" dir="ltr">@cz_binance I will too</p>&mdash; Elon Musk (@elonmusk) <a href="https://twitter.com/elonmusk/status/2130178708506132830">December 8, 2026</a></blockquote></div>
-    <div class="tcard"><div class="lab"><b>CZ</b> · Follow-up: the donation · Dec 8</div>
-      <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p lang="en" dir="ltr">Donated $20,000 (through my lawyer).</p>&mdash; CZ 🔶 BNB (@cz_binance) <a href="https://twitter.com/cz_binance/status/2130202285020192879">December 8, 2026</a></blockquote></div>
-    <div class="tcard"><div class="lab"><b>CZ</b> · 🤝 to Elon · Dec 8</div>
-      <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true"><p lang="und" dir="ltr">@elonmusk 🤝</p>&mdash; CZ 🔶 BNB (@cz_binance) <a href="https://twitter.com/cz_binance/status/2130214402054103146">December 8, 2026</a></blockquote></div>
-    <div class="tcard"><div class="lab"><b>Elon Musk</b> · Replies “Yes” to “Chinese lives matter” · Dec 4</div>
-      <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true"><p lang="en" dir="ltr">@HeidiBriones Yes</p>&mdash; Elon Musk (@elonmusk) <a href="https://twitter.com/elonmusk/status/2129034874950693114">December 4, 2026</a></blockquote></div>
-    <div class="tcard"><div class="lab"><b>Elon Musk</b> reposted · Daily Mail report · Dec 4</div>
-      <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p lang="en" dir="ltr">Chinese chef, 42, dies after being beaten to a pulp by boys aged 12 and 17 and girl aged 15 on NYC subway</p>&mdash; Daily Mail US (@Daily_MailUS) <a href="https://twitter.com/Daily_MailUS/status/2128944874279809036">December 4, 2026</a></blockquote></div>
-    <div class="tcard"><div class="lab"><b>Elon Musk</b> reposted · “Immigrants taking the subway back home” · Dec 4</div>
-      <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p lang="en" dir="ltr">They were both immigrants taking the subway back home after working long shifts at a restaurant</p>&mdash; Visegrád 24 (@visegrad24) <a href="https://twitter.com/visegrad24/status/2129013588148863008">December 4, 2026</a></blockquote></div>
-    <div class="tcard"><div class="lab"><b>The march</b> · “Asian Lives Matter” in NYC · Dec 5</div>
-      <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p lang="en" dir="ltr">Thousands of Asians marched today for an "Asian Lives Matter" protest in NYC<br><br>Not a single store was looted</p>&mdash; End Wokeness (@EndWokeness) <a href="https://twitter.com/EndWokeness/status/2129369782915113116">December 5, 2026</a></blockquote></div>
+<!-- ================= STORY ================= -->
+<section class="story" id="story" aria-labelledby="story-h">
+  <div class="wrap">
+    <header class="sh rv"><span class="tag">01 / the why</span><h2 id="story-h" class="chunk">He was just<br>going home.</h2></header>
+    <div class="who">
+      <div class="case rv">
+        <div class="top"><img src="fist.webp" alt="" width="76" height="76" style="background:var(--yellow);object-fit:contain;padding:4px"><h3>Liang Jie Cai<small>“JACKY” / 梁杰财</small></h3></div>
+        <dl>
+          <div><dt>Age</dt><dd>42</dd></div>
+          <div><dt>Job</dt><dd>Chef at a Cantonese restaurant in Brooklyn</dd></div>
+          <div><dt>From</dt><dd>Guangdong, China. Came to New York in 2022.</dd></div>
+          <div><dt>Family</dt><dd>A wife, an 11-year-old son and a 75-year-old mother, all back in China, who depended on him.</dd></div>
+          <div><dt>That night</dt><dd>Nov 25, 2026. Thanksgiving Eve. The D train home after an 11-hour shift.</dd></div>
+        </dl>
+      </div>
+      <div class="copy rv">
+        <p>Jacky worked long shifts so his family could eat. On the night before Thanksgiving he was <b>attacked on a D train and on the Fort Hamilton Parkway platform</b> in Brooklyn. He died nine days later, on December 4.</p>
+        <p>New York showed up. Thousands marched across the Brooklyn Bridge chanting <b>“Justice for Jacky.”</b> The internet noticed. Then CZ pledged a donation and Elon replied “I will too.”</p>
+        <p>$ALM is the meme that came out of that week: a fist made of every flag, one message. <b>Nobody should be scared to ride home from work.</b></p>
+        <div class="quote"><p>“A husband, a father and a community member” who “should’ve been able to get home.”</p><cite>Brooklyn District Attorney Eric Gonzalez</cite></div>
+      </div>
+    </div>
+
+    <ol class="tl" aria-label="Timeline">
+      <li class="ev rv"><time>Nov 25<small>~9:20 PM ET</small></time><h3>Attacked on the way home</h3><p>After his shift, Jacky is assaulted on a northbound D train and on the Fort Hamilton Parkway platform in Brooklyn.</p><p class="src"><a href="https://www.bbc.co.uk/news/articles/cj5y175vxe9ko" target="_blank" rel="noopener">BBC</a><a href="https://www.cnn.com/2026/12/07/us/liang-jie-cai-death-what-we-know" target="_blank" rel="noopener">CNN</a></p></li>
+      <li class="ev black rv"><time>Dec 4<small>nine days later</small></time><h3>Jacky dies</h3><p>He never regained consciousness. His family decided to donate his organs.</p><p class="src"><a href="https://en.wikipedia.org/wiki/Killing_of_Jacky_Jie_Cai_Liang" target="_blank" rel="noopener">Wikipedia</a><a href="https://www.nbcnewyork.com/news/local/charges-in-chefs-nyc-subway-beating-death-upgraded-to-murder-as-outrage-mounts/6580631/" target="_blank" rel="noopener">NBC New York</a></p></li>
+      <li class="ev gold rv"><time>Dec 5<small>Brooklyn</small></time><h3>Thousands march</h3><p>The medical examiner rules the death a homicide. Crowds rally downtown, cross the Brooklyn Bridge and gather near City Hall chanting “Justice for Jacky.” Video of the march passes 4.6 million views on X.</p><p class="src"><a href="https://www.cnn.com/2026/12/07/us/liang-jie-cai-death-what-we-know" target="_blank" rel="noopener">CNN</a><a href="https://www.globaltimes.cn/page/202612/1375887.shtml" target="_blank" rel="noopener">Global Times</a></p></li>
+      <li class="ev rv"><time>Dec 7<small>courts</small></time><h3>Murder charges</h3><p>A Brooklyn grand jury indicts the 17-year-old suspect for murder, as outrage grows across the city.</p><p class="src"><a href="https://www.foxnews.com/us/brooklyn-chef-jacky-liang-subway-beating-suspect-faces-upgraded-murder-charge" target="_blank" rel="noopener">Fox News</a><a href="https://www.nbcnewyork.com/news/local/charges-in-chefs-nyc-subway-beating-death-upgraded-to-murder-as-outrage-mounts/6580631/" target="_blank" rel="noopener">NBC New York</a></p></li>
+      <li class="ev gold rv"><time>Dec 8<small>X lights up</small></time><h3>CZ pledges. Elon: “I will too.”</h3><p>CZ posts that he is donating in Liang’s memory, then “Donated $20,000 (through my lawyer).” Elon Musk replies “I will too.” Scroll down to see the posts.</p><p class="src"><a href="https://www.newsweek.com/entertainment/celebrities-donate-nyc-subway-victim-family-12803969" target="_blank" rel="noopener">Newsweek</a><a href="https://www.globaltimes.cn/page/202612/1375887.shtml" target="_blank" rel="noopener">Global Times</a></p></li>
+    </ol>
+
+    <div class="notes">
+      <div class="note rv"><h4>What we can't confirm</h4><p>The size or date of any donation by Elon Musk (his post says only “I will too”), and whether bias played a role in the attack. We won't pretend to know. A long “statement” with a “$2 million donation” attributed to Musk has circulated; we found no such post by him, so we don't use it.</p></div>
+      <div class="note rv" style="background:var(--white)"><h4>Want to actually help?</h4><p>Give to the family directly, not to a token. The fundraiser is organized by Jacky’s cousin Jimmy Wu: <a href="https://www.gofundme.com/f/help-liang-jiecais-family-after-the-brutal-brooklyn-subway" target="_blank" rel="noopener">GoFundMe for the Liang family</a>. $ALM is a community memecoin and has no connection to the family or the fundraiser.</p></div>
+    </div>
   </div>
-  <p class="notice" style="margin-top:20px">Posts are shown exactly as published on X. They are about the Liang family’s tragedy and fundraising. Neither CZ nor Elon Musk has endorsed $ALM in anything we found, and $ALM is not affiliated with either of them.</p>
-</div></section>
+</section>
 
-<section id="token"><div class="wrap">
-  <h2>Token <span>Info</span></h2>
-  <p class="sub">Read directly from the BNB Chain contract</p>
-  <div class="cards">
-    <div class="card"><div class="k">Name</div><div class="v">Asian Lives Matter</div></div>
-    <div class="card"><div class="k">Ticker</div><div class="v">$ALM</div></div>
-    <div class="card"><div class="k">Chain</div><div class="v">BNB Smart Chain (BSC)</div></div>
-    <div class="card"><div class="k">Total supply</div><div class="v">1,000,000,000</div></div>
-    <div class="card"><div class="k">Decimals</div><div class="v">18</div></div>
+<!-- ================= VOICES ================= -->
+<section class="voices" id="voices" aria-labelledby="voices-h">
+  <div class="wrap">
+    <header class="sh rv"><span class="tag">02 / the timeline on X</span><h2 id="voices-h" class="chunk">The whole<br>internet noticed.</h2><p class="sub">Real posts, live from X, about Jacky and his family. Read them. Then raise a fist.</p></header>
+    <div class="vgrid">
+      <div class="vcol">
+      <div class="vcard cz rv"><span class="lab">CZ · the pledge</span>
+        <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p lang="en" dir="ltr">Liang Jie Cai should have made it home safely; I’m donating in his memory to support his wife, 11-year-old son and 75-year-old mother, who depended on him, and I hope those responsible for his death are held fully accountable.</p>&mdash; CZ 🔶 BNB (@cz_binance) <a href="https://twitter.com/cz_binance/status/2130168915754156081">December 8, 2026</a></blockquote></div>
+      <div class="vcard el rv"><span class="lab">Elon · “I will too”</span>
+        <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p lang="en" dir="ltr"><a href="https://twitter.com/cz_binance">@cz_binance</a> I will too</p>&mdash; Elon Musk (@elonmusk) <a href="https://twitter.com/elonmusk/status/2130178708506132830">December 8, 2026</a></blockquote></div>
+      <div class="vcard cz rv"><span class="lab">CZ · the receipt</span>
+        <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p lang="en" dir="ltr">Donated $20,000 (through my lawyer).</p>&mdash; CZ 🔶 BNB (@cz_binance) <a href="https://twitter.com/cz_binance/status/2130202285020192879">December 8, 2026</a></blockquote></div>
+      </div>
+      <div class="vcol">
+      <div class="vcard cz rv"><span class="lab">CZ · the handshake</span>
+        <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p lang="en" dir="ltr"><a href="https://twitter.com/elonmusk">@elonmusk</a> 🤝</p>&mdash; CZ 🔶 BNB (@cz_binance) <a href="https://twitter.com/cz_binance/status/2130214402054103146">December 8, 2026</a></blockquote></div>
+      <div class="vcard el rv"><span class="lab">Elon · “Yes”</span>
+        <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p lang="en" dir="ltr"><a href="https://twitter.com/HeidiBriones">@HeidiBriones</a> Yes</p>&mdash; Elon Musk (@elonmusk) <a href="https://twitter.com/elonmusk/status/2129034874950693114">December 4, 2026</a></blockquote></div>
+      <div class="vcard mc rv"><span class="lab">The news breaks</span>
+        <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p lang="en" dir="ltr">Chinese chef, 42, dies after being beaten to a pulp by boys aged 12 and 17 and girl aged 15 on NYC subway</p>&mdash; Daily Mail US (@Daily_MailUS) <a href="https://twitter.com/Daily_MailUS/status/2128944874279809036">December 4, 2026</a></blockquote></div>
+      </div>
+      <div class="vcol">
+      <div class="vcard mc rv"><span class="lab">Just trying to get home</span>
+        <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p lang="en" dir="ltr">They were both immigrants taking the subway back home after working long shifts at a restaurant</p>&mdash; Visegrád 24 (@visegrad24) <a href="https://twitter.com/visegrad24/status/2129013588148863008">December 4, 2026</a></blockquote></div>
+      <div class="vcard mc rv"><span class="lab">The march</span>
+        <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p lang="en" dir="ltr">Thousands of Asians marched today for an "Asian Lives Matter" protest in NYC. Not a single store was looted.</p>&mdash; End Wokeness (@EndWokeness) <a href="https://twitter.com/EndWokeness/status/2129369782915113116">December 5, 2026</a></blockquote></div>
+      </div>
+    </div>
+    <div class="vnote rv"><div><b>Heads up, fren</b>These posts are about the Liang family’s tragedy and fundraising. We found no post by CZ or Elon Musk that mentions $ALM, and $ALM is not affiliated with either of them, Binance, or X. Shown exactly as published.</div></div>
   </div>
-  <div class="ca">
-    <strong style="color:var(--gold)">CA</strong>
-    <code id="ca">0x435d3b5ae24181a5a0423c7c22ccdb0e66967777</code>
-    <button class="btn primary" id="copy">Copy</button>
-  </div>
-  <p class="notice" style="margin-top:14px">Always verify the contract address above against the chart link before buying. Price, market cap and liquidity change constantly — check the live chart rather than trusting any static number.</p>
-</div></section>
+</section>
 
-<section id="buy" class="band"><div class="wrap">
-  <h2>How to <span>Buy</span></h2>
-  <p class="sub">Four steps</p>
-  <div class="steps">
-    <div class="step"><h3>Get a wallet</h3><p>Install MetaMask, Trust Wallet or any wallet that supports BNB Smart Chain, and switch to the BSC network.</p></div>
-    <div class="step"><h3>Fund with BNB or USDT</h3><p>Buy BNB on an exchange and withdraw it to your wallet on the BSC network (keep a little BNB for gas).</p></div>
-    <div class="step"><h3>Open a DEX</h3><p>Go to <a href="https://pancakeswap.finance/swap?chain=bsc&outputCurrency=0x435d3b5ae24181a5a0423c7c22ccdb0e66967777" target="_blank" rel="noopener"><u>PancakeSwap</u></a> and connect your wallet. The contract is pre-filled from our link — double-check it matches the CA.</p></div>
-    <div class="step"><h3>Swap for $ALM</h3><p>Enter an amount, review the slippage and price impact, and confirm the swap. Welcome to the march.</p></div>
+<!-- ================= RAISE ================= -->
+<section class="raise" id="raise" aria-labelledby="raise-h">
+  <div class="wrap">
+    <h2 id="raise-h" class="chunk rv">Raise<br>your fist.</h2>
+    <p class="sub rv">Smash the button. Every tap sends a fist flying. Zero cost, zero gas, infinite solidarity.</p>
+    <button class="rbtn rv" id="rbtn" type="button" aria-label="Raise a fist"><img src="fist-sticker.webp" alt="" width="100" height="145"><span>RAISE</span></button>
+    <div class="rcount rv"><b id="rcount">0</b> fists up<small>on this device. Local only, no tracking.</small></div>
   </div>
-</div></section>
+</section>
 
-<section id="links"><div class="wrap">
-  <h2>Links</h2><p class="sub">Charts, explorer and the posts</p>
-  <div class="links">
-    <a class="btn primary" href="https://x.com/cz_binance/status/2130168915754156081" target="_blank" rel="noopener">𝕏 CZ’s post</a>
-    <a class="btn ghost" href="https://x.com/elonmusk/status/2130178708506132830" target="_blank" rel="noopener">𝕏 Elon’s reply</a>
-    <a class="btn ghost" href="https://x.com/EndWokeness/status/2129369782915113116" target="_blank" rel="noopener">𝕏 March post</a>
-    <a class="btn ghost" href="https://gmgn.ai/bsc/token/0x435d3b5ae24181a5a0423c7c22ccdb0e66967777" target="_blank" rel="noopener">GMGN</a>
-    <a class="btn ghost" href="https://dexscreener.com/bsc/0xdfc4fd98d66821d2c22baf9c7fcbf6e7f47b7897" target="_blank" rel="noopener">DexScreener</a>
-    <a class="btn ghost" href="https://pancakeswap.finance/swap?chain=bsc&outputCurrency=0x435d3b5ae24181a5a0423c7c22ccdb0e66967777" target="_blank" rel="noopener">PancakeSwap</a>
-    <a class="btn ghost" href="https://bscscan.com/token/0x435d3b5ae24181a5a0423c7c22ccdb0e66967777" target="_blank" rel="noopener">BscScan</a>
+<!-- ================= SIGN MAKER ================= -->
+<section class="signs" id="signs" aria-labelledby="signs-h">
+  <div class="wrap sgrid">
+    <div class="rv">
+      <span class="tag">03 / make a sign</span>
+      <h2 id="signs-h" class="chunk" style="font-size:clamp(46px,10vw,100px);margin:16px 0 14px">Your sign.<br>Your chant.</h2>
+      <p style="font-weight:600;font-size:18px;max-width:480px;margin-bottom:28px">Type something, pick a color, download the PNG and post it. Please keep it kind. Justice, not hate.</p>
+      <div class="ctrl">
+        <label for="stxt">Sign text</label>
+        <input id="stxt" type="text" maxlength="40" value="Everybody gets home" autocomplete="off">
+        <div class="sw" role="group" aria-label="Sign color">
+          <button type="button" data-bg="#d4101c" data-fg="#fff2d6" style="background:#d4101c" aria-label="Red" aria-pressed="true"></button>
+          <button type="button" data-bg="#ffd23f" data-fg="#14070a" style="background:#ffd23f" aria-label="Yellow" aria-pressed="false"></button>
+          <button type="button" data-bg="#14070a" data-fg="#ffd23f" style="background:#14070a" aria-label="Black" aria-pressed="false"></button>
+          <button type="button" data-bg="#fff2d6" data-fg="#d4101c" style="background:#fff2d6" aria-label="Cream" aria-pressed="false"></button>
+        </div>
+        <div class="chips" aria-label="Quick text">
+          <button type="button">We are Jacky</button><button type="button">Safe ride home</button><button type="button">Love not hate</button><button type="button">Say his name</button><button type="button">Many flags one fist</button>
+        </div>
+        <button class="btn red" id="sdl" type="button">Download PNG</button>
+      </div>
+    </div>
+    <div class="cv rv"><canvas id="sign" width="1080" height="1080" aria-label="Sign preview"></canvas></div>
   </div>
-</div></section>
+</section>
 
-<footer><div class="wrap">
-  <p>$ALM is a meme coin with no intrinsic value or expectation of financial return. This is an unofficial community fan page, not financial advice, and is not affiliated with Liang’s family, CZ, Elon Musk or @EndWokeness. Mentions of their posts do not imply endorsement of this token. Crypto is risky — do your own research.</p>
-  <p>© 2026 $ALM community</p>
-</div></footer>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-<div id="toast">Contract copied!</div>
+<!-- ================= TOKEN ================= -->
+<section class="token" id="token" aria-labelledby="token-h">
+  <div class="wrap">
+    <header class="sh rv"><span class="tag">04 / the numbers</span><h2 id="token-h" class="chunk">Tokenomics.<br>Simple as a fist.</h2></header>
+    <div class="stats" id="stats">
+      <div class="stat rv"><small>Total supply</small><b data-cfg="supplyFmt">1,000,000,000</b><span>One billion $ALM. One fist per flag, give or take.</span></div>
+      <div class="stat rv"><small>Ticker</small><b>$ALM</b><span>Short. Loud. Easy to chant.</span></div>
+      <div class="stat rv"><small>Chain</small><b data-cfg="chainName">TBA</b><span data-cfg="chainSub">Announced with the CA</span></div>
+      <div class="stat rv"><small>Trade on</small><b data-cfg="dexName">TBA</b><span>Where you swap, once live</span></div>
+    </div>
+    <div class="cabox rv">
+      <h3>Contract address</h3>
+      <button class="ca soon" type="button" data-copy aria-label="Copy contract address"><small>CA</small><code data-ca-full>0xcomingsoon</code><span class="cp" data-copy-label>COPY</span></button>
+      <div class="row">
+        <a class="btn sm" data-link="explorer" href="#"><span class="lbl">Explorer</span><em class="chip" data-chip hidden></em></a>
+        <a class="btn sm dark" data-link="chart" href="#chart"><span class="lbl">Chart</span><em class="chip" data-chip hidden></em></a>
+      </div>
+      <p class="warn" data-show="soon">The CA is not live yet. Any address someone DMs you before it's posted here and on our official socials is a scam.</p>
+      <p class="warn" data-show="live" hidden>Always check the address above matches the chart and the explorer before you buy. Official socials only.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW TO BUY ================= -->
+<section class="buy" id="buy" aria-labelledby="buy-h">
+  <div class="wrap">
+    <header class="sh rv"><span class="tag">05 / how to buy</span><h2 id="buy-h" class="chunk">Join the march<br>in four steps.</h2>
+      <div class="chainline">Chain <b data-cfg="chainName">TBA</b> <span data-cfg="chainLine">Announced soon on our socials</span></div></header>
+    <ol class="steps">
+      <li class="step rv"><span class="n">1</span><h3>Get a wallet</h3><p data-step="1">Grab a wallet that supports the chain we announce, and write the recovery phrase down offline. Never share it. Ever.</p></li>
+      <li class="step rv"><span class="n">2</span><h3>Fuel up</h3><p data-step="2">Buy the chain's native coin on an exchange and send it to your wallet. Keep a little extra for fees.</p></li>
+      <li class="step rv"><span class="n">3</span><h3>Check the CA</h3><p>Only trust the address on this page and on our official socials.</p><button class="ca soon" type="button" data-copy aria-label="Copy contract address"><small>CA</small><code data-ca-short>0xcomingsoon</code><span class="cp" data-copy-label>COPY</span></button></li>
+      <li class="step rv"><span class="n">4</span><h3>Raise it</h3><p data-step="4">When the CA drops, hit Buy and the swap opens with $ALM filled in. Check slippage, confirm, done.</p><a class="btn" data-link="buy" href="#buy"><span class="lbl">Buy $ALM</span><em class="chip" data-chip hidden></em></a><div class="alts" id="alts"></div></li>
+    </ol>
+    <div class="soonbanner rv" data-show="soon"><i class="pulse"></i><div><b>CA coming soon</b><span>Buy and chart go live the moment the contract is announced. Follow our socials and ignore everyone selling you an address before then.</span></div></div>
+  </div>
+</section>
+
+<!-- ================= CHART (live only) ================= -->
+<section class="chart" id="chart" aria-labelledby="chart-h" hidden>
+  <div class="wrap">
+    <header class="sh"><span class="tag">06 / live chart</span><h2 id="chart-h" class="chunk">Number go up?</h2></header>
+    <iframe id="chartframe" title="$ALM live chart" loading="lazy" referrerpolicy="no-referrer"></iframe>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img class="logo" src="logo-512.jpg" width="90" height="90" alt="">
+    <div class="big chunk">Many flags.<br><span class="y" style="color:var(--yellow)">One fist.</span></div>
+    <div class="soc">
+      <a class="btn" data-social="x" href="#" target="_blank" rel="noopener"><span class="lbl">X</span><em class="chip" data-chip hidden></em></a>
+      <a class="btn red" data-social="telegram" href="#" target="_blank" rel="noopener"><span class="lbl">Telegram</span><em class="chip" data-chip hidden></em></a>
+      <a class="btn dark" data-link="explorer" href="#"><span class="lbl">Explorer</span><em class="chip" data-chip hidden></em></a>
+    </div>
+    <div class="legal">
+      <p><b>$ALM is a community memecoin.</b> It has no intrinsic value or expectation of financial return. Not financial advice. Crypto is risky and you can lose everything you put in. Do your own research.</p>
+      <p>$ALM is not affiliated with the family of Liang Jie Cai, CZ, Elon Musk, Binance, X, or any news outlet linked here. Names and posts are shown for reporting and context only. If you want to help the family, <a href="https://www.gofundme.com/f/help-liang-jiecais-family-after-the-brutal-brooklyn-subway" target="_blank" rel="noopener">give to them directly</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const ca=document.getElementById('ca').textContent.trim(),t=document.getElementById('toast');
-document.getElementById('copy').onclick=async()=>{
-  try{await navigator.clipboard.writeText(ca)}catch(e){const r=document.createRange();r.selectNode(document.getElementById('ca'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')}
-  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)};
+/* =====================================================================
+   ONE PLACE TO EDIT. When the token launches:
+     1. set chain  -> "solana" | "bsc" | "ethereum" | "base" | "tron"
+     2. set ca     -> the real contract address
+     3. (optional) fill links / overrides / extraStats
+   Everything on the page (CA, buy, chart, explorer, how-to-buy text,
+   chain name, page title) is rendered from this object. See README.md.
+   ===================================================================== */
+const CONFIG = {
+  chain: "TBA",
+  ca: "0xcomingsoon",
+
+  links: { x: "", telegram: "" },       // "" = hidden / "soon"
+
+  // Optional per-field overrides of the chain preset (leave "" to use preset):
+  overrides: { dexName: "", buyUrl: "", chartUrl: "", explorerUrl: "", nativeSymbol: "" },
+
+  supply: 1000000000,
+  extraStats: []                          // e.g. [{ k: "Tax", v: "0 / 0" }]  (only show real numbers)
+};
+
+/* ---------- chain presets (add a new chain = add one entry) ---------- */
+const CHAINS = {
+  tba: { name: "TBA", dex: "TBA", native: "", sub: "Announced with the CA" },
+  solana: {
+    name: "Solana", dex: "Pump.fun / Raydium / Jupiter", native: "SOL", sub: "Fast and cheap",
+    buy: ca => "https://pump.fun/coin/" + ca,
+    alts: [["Raydium", ca => "https://raydium.io/swap/?inputMint=sol&outputMint=" + ca], ["Jupiter", ca => "https://jup.ag/swap/SOL-" + ca]],
+    chart: ca => "https://dexscreener.com/solana/" + ca, embed: ca => "https://dexscreener.com/solana/" + ca + "?embed=1&theme=dark&info=0",
+    explorerName: "Solscan", explorer: ca => "https://solscan.io/token/" + ca,
+    wallet: "Phantom or Solflare", walletUrl: "https://phantom.com",
+    gas: "Keep a little SOL for network fees."
+  },
+  bsc: {
+    name: "BNB Chain", dex: "PancakeSwap", native: "BNB", sub: "BNB Smart Chain (BSC)",
+    buy: ca => "https://pancakeswap.finance/swap?chain=bsc&outputCurrency=" + ca,
+    alts: [],
+    chart: ca => "https://dexscreener.com/bsc/" + ca, embed: ca => "https://dexscreener.com/bsc/" + ca + "?embed=1&theme=dark&info=0",
+    explorerName: "BscScan", explorer: ca => "https://bscscan.com/token/" + ca,
+    wallet: "MetaMask, Trust Wallet or Binance Wallet", walletUrl: "https://metamask.io",
+    gas: "Keep a little BNB for gas, and make sure your wallet is on BNB Smart Chain."
+  },
+  ethereum: {
+    name: "Ethereum", dex: "Uniswap", native: "ETH", sub: "Ethereum mainnet",
+    buy: ca => "https://app.uniswap.org/swap?chain=mainnet&outputCurrency=" + ca,
+    alts: [],
+    chart: ca => "https://dexscreener.com/ethereum/" + ca, embed: ca => "https://dexscreener.com/ethereum/" + ca + "?embed=1&theme=dark&info=0",
+    explorerName: "Etherscan", explorer: ca => "https://etherscan.io/token/" + ca,
+    wallet: "MetaMask or Rabby", walletUrl: "https://metamask.io",
+    gas: "Keep some extra ETH for gas."
+  },
+  base: {
+    name: "Base", dex: "Uniswap / Aerodrome", native: "ETH", sub: "Ethereum L2 by Coinbase",
+    buy: ca => "https://app.uniswap.org/swap?chain=base&outputCurrency=" + ca,
+    alts: [["Aerodrome", ca => "https://aerodrome.finance/swap?to=" + ca]],
+    chart: ca => "https://dexscreener.com/base/" + ca, embed: ca => "https://dexscreener.com/base/" + ca + "?embed=1&theme=dark&info=0",
+    explorerName: "BaseScan", explorer: ca => "https://basescan.org/token/" + ca,
+    wallet: "Coinbase Wallet, MetaMask or Rabby", walletUrl: "https://www.coinbase.com/wallet",
+    gas: "Bridge ETH to Base (or withdraw to Base straight from an exchange). Fees are tiny."
+  },
+  tron: {
+    name: "Tron", dex: "SunPump / SunSwap", native: "TRX", sub: "TRON network",
+    buy: ca => "https://sunpump.meme/token/" + ca,
+    alts: [["SunSwap", ca => "https://sunswap.com/#/v2"]],
+    chart: ca => "https://dexscreener.com/tron/" + ca, embed: ca => "https://dexscreener.com/tron/" + ca + "?embed=1&theme=dark&info=0",
+    explorerName: "Tronscan", explorer: ca => "https://tronscan.org/#/token20/" + ca,
+    wallet: "TronLink or Trust Wallet", walletUrl: "https://www.tronlink.org",
+    gas: "Keep some TRX (or energy) to pay network fees."
+  }
+};
+const ALIASES = { sol: "solana", bnb: "bsc", bnbchain: "bsc", "bnb chain": "bsc", bnbsmartchain: "bsc", binance: "bsc",
+  eth: "ethereum", mainnet: "ethereum", trx: "tron", tba: "tba", "": "tba" };
+
+/* ---------- resolver: CONFIG -> everything the page needs ---------- */
+function resolve(cfg) {
+  const raw = String(cfg.chain || "").trim().toLowerCase();
+  const key = ALIASES[raw] || raw;
+  let p = CHAINS[key];
+  if (!p) { // unknown chain: show its name, no auto-links (use overrides)
+    console.warn("[ALM] No preset for chain '" + cfg.chain + "'. Using overrides only.");
+    p = { name: raw.replace(/\b\w/g, c => c.toUpperCase()), dex: "TBA", native: "", sub: "", alts: [] };
+  }
+  const ca = String(cfg.ca || "").trim();
+  const placeholder = !ca || /coming\s*soon/i.test(ca);
+  const live = key !== "tba" && !placeholder;
+  const o = cfg.overrides || {};
+  const R = {
+    key, live, ca: placeholder ? "0xcomingsoon" : ca,
+    chainName: p.name, chainSub: p.sub || "", dexName: o.dexName || p.dex, native: o.nativeSymbol || p.native,
+    wallet: p.wallet || "a wallet", walletUrl: p.walletUrl || "", gas: p.gas || "", explorerName: p.explorerName || "Explorer",
+    buyUrl: "", chartUrl: "", embedUrl: "", explorerUrl: "", alts: []
+  };
+  if (live) {
+    R.buyUrl = o.buyUrl || (p.buy ? p.buy(ca) : "");
+    R.chartUrl = o.chartUrl || (p.chart ? p.chart(ca) : "");
+    R.embedUrl = (p.embed && !o.chartUrl) ? p.embed(ca) : "";
+    R.explorerUrl = o.explorerUrl || (p.explorer ? p.explorer(ca) : "");
+    R.alts = (p.alts || []).map(a => [a[0], a[1](ca)]);
+  }
+  R.short = R.ca.length > 16 ? R.ca.slice(0, 6) + "..." + R.ca.slice(-4) : R.ca;
+  R.supplyFmt = Number(cfg.supply || 0).toLocaleString("en-US");
+  return R;
+}
+
+/* ---------- render ---------- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const toastEl = $("#toast"); let toastT;
+function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("on"), 2600); }
+
+function render(cfg) {
+  const R = resolve(cfg);
+  // text hooks
+  $$("[data-cfg]").forEach(el => {
+    const k = el.dataset.cfg;
+    if (k === "chainLine") el.textContent = R.live ? (R.dexName + " · " + R.native) : "Announced soon on our socials";
+    else if (k === "chainSub") el.textContent = R.live ? R.chainSub : "Announced with the CA";
+    else el.textContent = R[k] != null ? R[k] : "";
+  });
+  $$("[data-ca-short]").forEach(el => el.textContent = R.short);
+  $$("[data-ca-full]").forEach(el => el.textContent = R.ca);
+  $$("[data-copy]").forEach(el => { el.classList.toggle("soon", !R.live); el.dataset.value = R.live ? R.ca : ""; });
+  $$("[data-show]").forEach(el => el.hidden = (el.dataset.show === "live") !== R.live);
+  // links (buy / chart / explorer)
+  const urls = { buy: R.buyUrl, chart: R.chartUrl, explorer: R.explorerUrl };
+  $$("[data-link]").forEach(a => {
+    const k = a.dataset.link, url = urls[k], chip = $("[data-chip]", a);
+    const ok = R.live && url;
+    a.classList.toggle("is-soon", !ok);
+    if (ok) {
+      a.href = url; a.target = "_blank"; a.rel = "noopener"; a.removeAttribute("aria-disabled"); chip.hidden = true;
+      if (k === "chart" && R.embedUrl) { a.href = "#chart"; a.removeAttribute("target"); }
+    } else {
+      a.href = "#buy"; a.removeAttribute("target"); a.setAttribute("aria-disabled", "true");
+      chip.hidden = false; chip.textContent = R.live ? "n/a" : "Coming soon";
+    }
+  });
+  // socials
+  $$("[data-social]").forEach(a => {
+    const url = (cfg.links || {})[a.dataset.social];
+    const chip = $("[data-chip]", a);
+    if (url) { a.href = url; a.classList.remove("is-soon"); if (chip) chip.hidden = true; }
+    else { a.href = "#"; a.removeAttribute("target"); a.classList.add("is-soon"); if (chip) { chip.hidden = false; chip.textContent = "Soon"; } }
+    if (!url && a.classList.contains("ico-btn")) a.hidden = true;
+    a.dataset.soon = url ? "" : "1";
+  });
+  // how-to-buy copy
+  const nat = R.native || "the chain's native coin";
+  const steps = {
+    1: R.live ? "Install <b>" + R.wallet + "</b> and write the recovery phrase down offline. Never share it. Ever." : null,
+    2: R.live ? "Buy <b>" + nat + "</b> on an exchange and send it to your wallet. " + R.gas : null,
+    4: R.live ? "Hit Buy and <b>" + R.dexName.split(" / ")[0] + "</b> opens with $ALM already filled in. Check slippage, confirm, done." : null
+  };
+  $$("[data-step]").forEach(p => { const t = steps[p.dataset.step]; if (t) p.innerHTML = t; });
+  const alts = $("#alts"); alts.innerHTML = "";
+  R.alts.forEach(([n, u]) => { const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.textContent = "or " + n; alts.appendChild(a); });
+  // extra stats from config
+  $$("#stats .stat.extra").forEach(e => e.remove());
+  (cfg.extraStats || []).forEach(s => { const d = document.createElement("div"); d.className = "stat extra in"; d.innerHTML = "<small></small><b></b>"; $("small", d).textContent = s.k; $("b", d).textContent = s.v; $("#stats").appendChild(d); });
+  // chart section
+  const cs = $("#chart");
+  cs.hidden = !(R.live && R.embedUrl);
+  if (!cs.hidden) { const f = $("#chartframe"); if (f.getAttribute("src") !== R.embedUrl) f.src = R.embedUrl; }
+  // title only mentions a chain once it is live
+  document.title = R.live ? "Asian Lives Matter ($ALM) on " + R.chainName + " | Many flags. One fist." : "Asian Lives Matter ($ALM) | Many flags. One fist.";
+  window.ALM_RESOLVED = R;
+  return R;
+}
+render(CONFIG);
+
+/* ---------- interactions ---------- */
+// copy / soon clicks
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-copy]");
+  if (c) {
+    const v = c.dataset.value;
+    if (!v) { c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); toast("CA isn't live yet. Don't trust any address until it's posted here."); return; }
+    const done = () => { const l = $("[data-copy-label]", c); l.textContent = "COPIED!"; toast("CA copied. Check it matches the chart!"); setTimeout(() => l.textContent = "COPY", 1800); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(done, () => fallback());
+    else fallback();
+    function fallback() { const t = document.createElement("textarea"); t.value = v; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (_) { toast(v); } t.remove(); }
+    return;
+  }
+  const soon = e.target.closest("a.is-soon");
+  if (soon) {
+    e.preventDefault(); soon.classList.remove("shake"); void soon.offsetWidth; soon.classList.add("shake");
+    toast(soon.dataset.social ? "Socials go live with the CA. Stay tuned!" : "Coming soon. The CA drops on our official socials first.");
+  }
+});
+
+// mobile nav
+const bar = $("#bar"), burger = $(".burger");
+burger.addEventListener("click", () => { const o = bar.classList.toggle("open"); burger.setAttribute("aria-expanded", o); });
+$$("#nav a").forEach(a => a.addEventListener("click", () => { bar.classList.remove("open"); burger.setAttribute("aria-expanded", false); }));
+
+// scroll progress + reveal
+document.documentElement.classList.add("js");
+const prog = $(".progress");
+function onScroll() { const h = document.documentElement; prog.style.setProperty("--p", (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)).toFixed(4)); }
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }) : null;
+$$(".rv").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+setTimeout(() => $$(".rv").forEach(el => el.classList.add("in")), 4000); // safety net
+
+// marquee strips
+$$("[data-tape]").forEach(t => {
+  const items = t.dataset.tape.split("|");
+  const one = items.map(s => '<span class="it"><span>' + s + '</span><i class="st"></i></span>').join("");
+  t.innerHTML = one.repeat(3) + one.repeat(3);
+});
+
+// floating flag confetti in hero
+(function () {
+  const box = $("#flags"), pal = [["#d4101c", "#ffd23f"], ["#fff", "#d4101c"], ["#2e5cff", "#fff"], ["#ffd23f", "#d4101c"], ["#1a9a4a", "#fff"], ["#fff", "#2e5cff"], ["#ef2b36", "#fff"]];
+  for (let i = 0; i < 16; i++) {
+    const f = document.createElement("i"), c = pal[i % pal.length];
+    f.style.left = (Math.random() * 100) + "%"; f.style.background = "linear-gradient(" + c[0] + " 0 50%," + c[1] + " 50%)";
+    f.style.animationDuration = (14 + Math.random() * 16) + "s"; f.style.animationDelay = (-Math.random() * 28) + "s";
+    f.style.setProperty("--rot", (Math.random() * 360 - 180) + "deg"); f.style.scale = (0.6 + Math.random() * 0.9);
+    box.appendChild(f);
+  }
+})();
+
+// raise your fist
+const rb = $("#rbtn"), rc = $("#rcount"); let fists = +(localStorage.getItem("alm_fists") || 0); rc.textContent = fists.toLocaleString();
+function raise(x, y) {
+  fists++; rc.textContent = fists.toLocaleString(); try { localStorage.setItem("alm_fists", fists); } catch (_) { }
+  const im = document.createElement("img"); im.src = "fist-sticker.webp"; im.className = "fly"; im.alt = "";
+  im.style.left = (x - 27) + "px"; im.style.top = (y - 40) + "px"; im.style.setProperty("--dx", (Math.random() * 240 - 120) + "px"); im.style.setProperty("--dr", (Math.random() * 120 - 60) + "deg");
+  document.body.appendChild(im); setTimeout(() => im.remove(), 1400);
+}
+rb.addEventListener("pointerdown", e => { rb.classList.add("down"); raise(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2); });
+["pointerup", "pointerleave", "pointercancel"].forEach(ev => rb.addEventListener(ev, () => rb.classList.remove("down")));
+rb.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { const r = rb.getBoundingClientRect(); raise(r.left + r.width / 2, r.top + r.height / 2); } });
+$("#fist").addEventListener("click", e => raise(e.clientX, e.clientY));
+
+// sign maker
+(function () {
+  const cv = $("#sign"), cx = cv.getContext("2d"), inp = $("#stxt"); let bg = "#d4101c", fg = "#fff2d6";
+  const fist = new Image(); fist.src = "fist-sticker.webp"; fist.onload = draw;
+  function lines(text, maxW, size) {
+    const w = text.split(/\s+/).filter(Boolean), out = []; let cur = "";
+    for (const t of w) { const n = cur ? cur + " " + t : t; if (cx.measureText(n).width > maxW && cur) { out.push(cur); cur = t; } else cur = n; }
+    if (cur) out.push(cur); return out;
+  }
+  function draw() {
+    const W = 1080; cx.clearRect(0, 0, W, W); cx.fillStyle = bg; cx.fillRect(0, 0, W, W);
+    cx.fillStyle = "rgba(0,0,0,.14)"; for (let y = 14; y < W; y += 28) for (let x = 14; x < W; x += 28) { cx.beginPath(); cx.arc(x, y, 3, 0, 7); cx.fill(); }
+    cx.lineWidth = 26; cx.strokeStyle = "#14070a"; cx.strokeRect(13, 13, W - 26, W - 26);
+    const text = (inp.value || "Everybody gets home").toUpperCase().trim(), maxW = W - 180; let size = 330, ls;
+    for (; size > 70; size -= 8) { cx.font = size + "px Anton, Impact, sans-serif"; ls = lines(text, maxW, size); if (ls.length * size * 1.02 <= 640 && ls.every(l => cx.measureText(l).width <= maxW)) break; }
+    cx.textAlign = "center"; cx.textBaseline = "middle"; cx.lineJoin = "round";
+    const lh = size * 1.02, y0 = 110 + 360 - (ls.length - 1) * lh / 2 + 30;
+    ls.forEach((l, i) => { const y = y0 + i * lh;
+      cx.lineWidth = size * .09; cx.strokeStyle = "#14070a"; cx.fillStyle = "#14070a"; cx.strokeText(l, W / 2 + size * .04, y + size * .05); cx.fillText(l, W / 2 + size * .04, y + size * .05);
+      cx.fillStyle = fg; cx.strokeText(l, W / 2, y); cx.fillText(l, W / 2, y); });
+    if (fist.complete && fist.naturalWidth) { const h = 270, w = h * fist.naturalWidth / fist.naturalHeight; cx.drawImage(fist, 70, W - h - 66, w, h); }
+    cx.font = "78px Anton, Impact, sans-serif"; cx.textAlign = "right"; cx.lineWidth = 12; cx.strokeStyle = "#14070a"; cx.fillStyle = "#ffd23f"; cx.strokeText("$ALM", W - 80, W - 120); cx.fillText("$ALM", W - 80, W - 120);
+  }
+  inp.addEventListener("input", draw);
+  $$(".sw button").forEach(b => b.addEventListener("click", () => { $$(".sw button").forEach(x => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); bg = b.dataset.bg; fg = b.dataset.fg; draw(); }));
+  $$(".chips button").forEach(b => b.addEventListener("click", () => { inp.value = b.textContent; draw(); }));
+  $("#sdl").addEventListener("click", () => { draw(); const a = document.createElement("a"); a.download = "alm-sign.png"; a.href = cv.toDataURL("image/png"); a.click(); toast("Sign saved. Go post it!"); });
+  (document.fonts && document.fonts.load ? document.fonts.load("100px Anton") : Promise.resolve()).then(draw); draw();
+})();
 </script>
-</body></html>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</body>
+</html>

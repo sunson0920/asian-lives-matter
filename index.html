@@ -196,6 +196,27 @@ section,footer{position:relative;overflow-x:clip}
   .ev:nth-child(1),.ev:nth-child(2),.ev:nth-child(3){grid-column:span 2}
   .ev:nth-child(4),.ev:nth-child(5){grid-column:span 3}}
 
+/* ---------- gallery ---------- */
+.gallery{background:var(--deep);padding:90px 0 100px;border-bottom:4px solid var(--ink);isolation:isolate}
+.gallery::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,rgba(239,43,54,.18) 0 40px,transparent 40px 80px)}
+.gcols{column-count:2;column-gap:18px}
+.gcard{position:relative;break-inside:avoid;margin:0 0 22px;background:var(--ink);border:3px solid var(--ink);border-radius:10px;box-shadow:7px 7px 0 var(--yellow);overflow:hidden;transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
+.gcard:hover{transform:translate(-3px,-4px) rotate(-.6deg);box-shadow:11px 12px 0 var(--yellow)}
+.gbtn{display:block;width:100%;cursor:zoom-in;line-height:0}
+.gcard img{width:100%;height:auto;display:block;transition:transform .5s}
+.gcard:hover img{transform:scale(1.04)}
+.gcard figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:var(--yellow);font:700 10px/1 var(--M);letter-spacing:.12em;text-transform:uppercase;padding:8px 10px 7px;border-top-right-radius:8px;pointer-events:none}
+@media(min-width:760px){.gcols{column-count:3;column-gap:24px}.gcard{margin-bottom:28px}.gcard figcaption{font-size:12px;padding:9px 12px 8px}}
+@media(min-width:1100px){.gcols{column-gap:28px}}
+.lb{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;background:rgba(20,7,10,.94);padding:18px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:min(94vw,1100px);text-align:center}
+.lb img{max-width:100%;max-height:82vh;max-height:82dvh;border:4px solid var(--yellow);border-radius:10px;box-shadow:8px 8px 0 var(--red2)}
+.lb figcaption{margin-top:14px;font:400 24px/1 var(--D);letter-spacing:.06em;text-transform:uppercase;color:var(--yellow)}
+.lbx,.lbn{position:absolute;display:grid;place-items:center;width:48px;height:48px;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);font:400 30px/1 var(--D)}
+.lbx{top:14px;right:14px}.lbn{top:50%;margin-top:-24px}.prev{left:10px}.next{right:10px}
+@media(max-width:600px){.lbn{top:auto;bottom:14px;margin:0}.prev{left:calc(50% - 60px)}.next{right:calc(50% - 60px)}.lb figure{margin-bottom:56px}}
+
 /* ---------- voices ---------- */
 .voices{background:var(--ink);padding:90px 0 100px;border-bottom:4px solid var(--ink)}
 .voices::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,210,63,.12) 1.5px,transparent 1.6px) 0 0/18px 18px;pointer-events:none}
@@ -351,7 +372,7 @@ section,footer{position:relative;overflow-x:clip}
   <div class="in">
     <a class="brand" href="#top" aria-label="Asian Lives Matter home"><img src="logo-512.jpg" width="42" height="42" alt=""><span>$ALM</span></a>
     <nav class="nav" id="nav" aria-label="Sections">
-      <a href="#story">Story</a><a href="#voices">Voices</a><a href="#raise">Raise</a><a href="#signs">Signs</a><a href="#token">Token</a><a href="#buy">Buy</a>
+      <a href="#story">Story</a><a href="#gallery">Gallery</a><a href="#voices">Voices</a><a href="#raise">Raise</a><a href="#signs">Signs</a><a href="#token">Token</a><a href="#buy">Buy</a>
     </nav>
     <div class="soc">
       <a class="ico-btn" data-social="x" href="#" target="_blank" rel="noopener" aria-label="$ALM on X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.4 8.5L23.3 22h-6.8l-5.3-7-6.1 7H2l7.9-9.1L1.5 2h7l4.8 6.4L18.9 2Zm-1.2 18h1.9L7.3 3.9H5.3L17.7 20Z"/></svg></a>
@@ -442,10 +463,37 @@ section,footer{position:relative;overflow-x:clip}
   </div>
 </section>
 
+<!-- ================= GALLERY ================= -->
+<section class="gallery" id="gallery" aria-labelledby="gal-h">
+  <div class="wrap">
+    <header class="sh rv"><span class="tag">02 / the wall</span><h2 id="gal-h" class="chunk">One fist.<br>Every street.</h2><p class="sub">Art made for the community. Tap any picture to blow it up. Share the ones that hit.</p></header>
+    <div class="gcols">
+      <figure class="gcard rv"><button type="button" class="gbtn" data-i="0" aria-label="Open image: The march"><img src="gallery-01.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Crowd marching across a bridge at sunset behind a red banner with the flag-fist emblem"></button><figcaption>The march</figcaption></figure>
+      <figure class="gcard rv"><button type="button" class="gbtn" data-i="1" aria-label="Open image: Generations"><img src="gallery-02.webp" width="864" height="1152" loading="lazy" decoding="async" alt="A grandmother and her grandson raising fists in jackets patched with Asian flags"></button><figcaption>Generations</figcaption></figure>
+      <figure class="gcard rv"><button type="button" class="gbtn" data-i="2" aria-label="Open image: Every shift"><img src="gallery-03.webp" width="864" height="1152" loading="lazy" decoding="async" alt="Cook, student, nurse, rider and elder standing together before a giant flag-fist poster"></button><figcaption>Every shift</figcaption></figure>
+      <figure class="gcard rv"><button type="button" class="gbtn" data-i="3" aria-label="Open image: For the cooks"><img src="gallery-04.webp" width="1152" height="864" loading="lazy" decoding="async" alt="A chef jacket with a flag-fist pin, a chef hat, flowers and a candle"></button><figcaption>For the cooks</figcaption></figure>
+      <figure class="gcard rv"><button type="button" class="gbtn" data-i="4" aria-label="Open image: Safe ride home"><img src="gallery-05.webp" width="1152" height="864" loading="lazy" decoding="async" alt="A subway platform with a flag-fist poster, flowers and candles on a bench"></button><figcaption>Safe ride home</figcaption></figure>
+      <figure class="gcard rv"><button type="button" class="gbtn" data-i="5" aria-label="Open image: Many flags"><img src="gallery-06.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Aerial view of a night crowd forming a giant flag-fist card stunt"></button><figcaption>Many flags</figcaption></figure>
+      <figure class="gcard rv"><button type="button" class="gbtn" data-i="6" aria-label="Open image: Get home"><img src="gallery-07.webp" width="1152" height="864" loading="lazy" decoding="async" alt="An older man and a young woman walking home in the rainy night, flag-fist pin on her jacket"></button><figcaption>Get home</figcaption></figure>
+      <figure class="gcard rv"><button type="button" class="gbtn" data-i="7" aria-label="Open image: Vigil"><img src="gallery-08.webp" width="1152" height="864" loading="lazy" decoding="async" alt="Candlelit steps with a red cloth bearing the flag-fist emblem"></button><figcaption>Vigil</figcaption></figure>
+      <figure class="gcard rv"><button type="button" class="gbtn" data-i="8" aria-label="Open image: Pass it on"><img src="gallery-09.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="Many hands holding up a red cloth with the flag-fist emblem"></button><figcaption>Pass it on</figcaption></figure>
+      <figure class="gcard rv"><button type="button" class="gbtn" data-i="9" aria-label="Open image: Fists up"><img src="gallery-10.webp" width="864" height="1152" loading="lazy" decoding="async" alt="The flag-fist emblem under spotlights with gold confetti"></button><figcaption>Fists up</figcaption></figure>
+      <figure class="gcard rv"><button type="button" class="gbtn" data-i="10" aria-label="Open image: Our street"><img src="gallery-11.webp" width="720" height="1280" loading="lazy" decoding="async" alt="A mural of the flag-fist emblem on a brick wall with neighbors and a red lantern"></button><figcaption>Our street</figcaption></figure>
+      <figure class="gcard rv"><button type="button" class="gbtn" data-i="11" aria-label="Open image: Open late"><img src="gallery-12.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="A restaurant door with a flag-fist sticker and cooks working in the steam"></button><figcaption>Open late</figcaption></figure>
+    </div>
+  </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <button class="lbx" type="button" aria-label="Close">&times;</button>
+  <button class="lbn prev" type="button" aria-label="Previous">&#8249;</button>
+  <figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure>
+  <button class="lbn next" type="button" aria-label="Next">&#8250;</button>
+</div>
+
 <!-- ================= VOICES ================= -->
 <section class="voices" id="voices" aria-labelledby="voices-h">
   <div class="wrap">
-    <header class="sh rv"><span class="tag">02 / the timeline on X</span><h2 id="voices-h" class="chunk">The whole<br>internet noticed.</h2><p class="sub">Real posts, live from X, about Jacky and his family. Read them. Then raise a fist.</p></header>
+    <header class="sh rv"><span class="tag">03 / the timeline on X</span><h2 id="voices-h" class="chunk">The whole<br>internet noticed.</h2><p class="sub">Real posts, live from X, about Jacky and his family. Read them. Then raise a fist.</p></header>
     <div class="vgrid">
       <div class="vcol">
       <div class="vcard cz rv"><span class="lab">CZ · the pledge</span>
@@ -488,7 +536,7 @@ section,footer{position:relative;overflow-x:clip}
 <section class="signs" id="signs" aria-labelledby="signs-h">
   <div class="wrap sgrid">
     <div class="rv">
-      <span class="tag">03 / make a sign</span>
+      <span class="tag">04 / make a sign</span>
       <h2 id="signs-h" class="chunk" style="font-size:clamp(46px,10vw,100px);margin:16px 0 14px">Your sign.<br>Your chant.</h2>
       <p style="font-weight:600;font-size:18px;max-width:480px;margin-bottom:28px">Type something, pick a color, download the PNG and post it. Please keep it kind. Justice, not hate.</p>
       <div class="ctrl">
@@ -513,7 +561,7 @@ section,footer{position:relative;overflow-x:clip}
 <!-- ================= TOKEN ================= -->
 <section class="token" id="token" aria-labelledby="token-h">
   <div class="wrap">
-    <header class="sh rv"><span class="tag">04 / the numbers</span><h2 id="token-h" class="chunk">Tokenomics.<br>Simple as a fist.</h2></header>
+    <header class="sh rv"><span class="tag">05 / the numbers</span><h2 id="token-h" class="chunk">Tokenomics.<br>Simple as a fist.</h2></header>
     <div class="stats" id="stats">
       <div class="stat rv"><small>Total supply</small><b data-cfg="supplyFmt">1,000,000,000</b><span>One billion $ALM. One fist per flag, give or take.</span></div>
       <div class="stat rv"><small>Ticker</small><b>$ALM</b><span>Short. Loud. Easy to chant.</span></div>
@@ -536,7 +584,7 @@ section,footer{position:relative;overflow-x:clip}
 <!-- ================= HOW TO BUY ================= -->
 <section class="buy" id="buy" aria-labelledby="buy-h">
   <div class="wrap">
-    <header class="sh rv"><span class="tag">05 / how to buy</span><h2 id="buy-h" class="chunk">Join the march<br>in four steps.</h2>
+    <header class="sh rv"><span class="tag">06 / how to buy</span><h2 id="buy-h" class="chunk">Join the march<br>in four steps.</h2>
       <div class="chainline">Chain <b data-cfg="chainName">TBA</b> <span data-cfg="chainLine">Announced soon on our socials</span></div></header>
     <ol class="steps">
       <li class="step rv"><span class="n">1</span><h3>Get a wallet</h3><p data-step="1">Grab a wallet that supports the chain we announce, and write the recovery phrase down offline. Never share it. Ever.</p></li>
@@ -551,7 +599,7 @@ section,footer{position:relative;overflow-x:clip}
 <!-- ================= CHART (live only) ================= -->
 <section class="chart" id="chart" aria-labelledby="chart-h" hidden>
   <div class="wrap">
-    <header class="sh"><span class="tag">06 / live chart</span><h2 id="chart-h" class="chunk">Number go up?</h2></header>
+    <header class="sh"><span class="tag">07 / live chart</span><h2 id="chart-h" class="chunk">Number go up?</h2></header>
     <iframe id="chartframe" title="$ALM live chart" loading="lazy" referrerpolicy="no-referrer"></iframe>
   </div>
 </section>
@@ -829,6 +877,20 @@ $$("[data-tape]").forEach(t => {
   addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(onS); } }, { passive: true });
   let rw = innerWidth; addEventListener("resize", () => { if (Math.abs(innerWidth - rw) > 80) { rw = innerWidth; build(); } W = grid.clientWidth || W; onS(); });
   build(); onS();
+})();
+
+// gallery lightbox
+(function () {
+  const lb = $("#lb"), im = $("#lbimg"), cap = $("#lbcap"), cards = $$(".gcard"); let cur = 0, opener = null;
+  function show(i) { cur = (i + cards.length) % cards.length; const c = cards[cur], src = $("img", c); im.src = src.currentSrc || src.src; im.alt = src.alt; cap.textContent = $("figcaption", c).textContent; }
+  function open(i, btn) { opener = btn; show(i); lb.hidden = false; document.body.style.overflow = "hidden"; $(".lbx", lb).focus(); }
+  function close() { lb.hidden = true; document.body.style.overflow = ""; if (opener) opener.focus(); }
+  $$(".gbtn").forEach(b => b.addEventListener("click", () => open(+b.dataset.i, b)));
+  $(".lbx", lb).addEventListener("click", close); $(".prev", lb).addEventListener("click", () => show(cur - 1)); $(".next", lb).addEventListener("click", () => show(cur + 1));
+  lb.addEventListener("click", e => { if (e.target === lb || e.target.tagName === "FIGURE") close(); });
+  addEventListener("keydown", e => { if (lb.hidden) return; if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") show(cur - 1); else if (e.key === "ArrowRight") show(cur + 1); });
+  let x0 = null; lb.addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true });
+  lb.addEventListener("touchend", e => { if (x0 == null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); x0 = null; });
 })();
 
 // raise your fist

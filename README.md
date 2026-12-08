@@ -1,6 +1,6 @@
 # $ALM site v2 (static, no build)
 
-Plain static files for Vercel: `index.html` + images + 5 woff2 fonts, all at the root.
+Plain static files for Vercel: `index.html` + images + 5 woff2 fonts at the root, plus `flag-xx.svg` country-flag SVGs (flag-icons, MIT).
 
 ## Switching chain (the one thing you edit)
 

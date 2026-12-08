@@ -105,7 +105,7 @@ section,footer{position:relative;overflow-x:clip}
 .hero::after{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(rgba(0,0,0,.28) 1.5px,transparent 1.6px) 0 0/14px 14px;opacity:.55}
 @keyframes spin{to{transform:rotate(360deg)}}
 .flags{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.flags i{position:absolute;bottom:-60px;width:34px;height:22px;border:2px solid var(--ink);border-radius:3px;animation:rise linear infinite;opacity:.9}
+.flags img{position:absolute;bottom:-70px;aspect-ratio:4/3;object-fit:cover;border:3px solid var(--ink);border-radius:6px;box-shadow:3px 3px 0 var(--ink);animation:rise linear infinite;opacity:.95}
 @keyframes rise{from{transform:translateY(0) rotate(0)}to{transform:translateY(-110vh) rotate(var(--rot,200deg))}}
 .hero .grid{display:grid;gap:34px;align-items:center}
 .hero h1{font-size:clamp(76px,27vw,150px);transform:rotate(-3deg);transform-origin:left center;margin:18px 0 22px}
@@ -195,12 +195,6 @@ section,footer{position:relative;overflow-x:clip}
 @media(min-width:900px){.tl{grid-template-columns:repeat(6,1fr);gap:34px 24px;padding-top:34px}
   .ev:nth-child(1),.ev:nth-child(2),.ev:nth-child(3){grid-column:span 2}
   .ev:nth-child(4),.ev:nth-child(5){grid-column:span 3}}
-.notes{margin-top:44px;display:grid;gap:18px}
-.note{border:3px dashed var(--ink);border-radius:16px;padding:20px 22px;background:rgba(255,210,63,.35)}
-.note h4{font:400 24px/1 var(--D);text-transform:uppercase;margin-bottom:8px}
-.note p{font-size:16px;line-height:1.55}
-.note a{font-weight:800;text-decoration-thickness:2px}
-@media(min-width:900px){.notes{grid-template-columns:1fr 1fr}}
 
 /* ---------- voices ---------- */
 .voices{background:var(--ink);padding:90px 0 100px;border-bottom:4px solid var(--ink)}
@@ -224,6 +218,26 @@ section,footer{position:relative;overflow-x:clip}
 .vnote b{font:400 22px/1 var(--D);text-transform:uppercase;display:block;margin-bottom:4px}
 @media(min-width:760px){.vgrid{grid-template-columns:1fr 1fr}}
 @media(min-width:1080px){.vgrid{grid-template-columns:repeat(3,1fr)}.vcol{display:flex;flex-direction:column;gap:34px}}
+
+/* ---------- assemble ---------- */
+.fistsec{height:250vh;background:radial-gradient(90% 60% at 50% 50%,#3a0509,#14070a);border-bottom:4px solid var(--ink)}
+.fistsec .stick{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;justify-items:center;gap:22px;padding:78px var(--pad) 24px;max-width:1280px;margin:0 auto;overflow:hidden}
+.ftxt{text-align:center;position:relative;z-index:3}
+.ftxt .tag{margin-bottom:12px}
+.fistsec h2{font-size:clamp(46px,14vw,70px)}
+.fistsec h2 span{display:inline-block;opacity:.18;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.fistsec h2 span.on{opacity:1;transform:none}
+.ftxt p{max-width:34ch;margin:12px auto 0;font-size:16px;font-weight:600;opacity:.9}
+.mgrid{position:relative;z-index:1;width:min(84vw,44vh);aspect-ratio:1;display:grid;grid-template-columns:repeat(var(--n,8),1fr)}
+.mgrid i{display:block;background:#760107 url(fist-tile.jpg) 0 0/100% 100%;will-change:transform,opacity}
+.mgrid::after{content:"";position:absolute;inset:-4px;border:4px solid var(--yellow);border-radius:6px;opacity:0;transition:opacity .5s;pointer-events:none;box-shadow:0 0 60px rgba(255,210,63,.35)}
+.mgrid.done::after{opacity:1}
+.mgrid::before{content:"";position:absolute;inset:0;z-index:2;background:#760107 url(fist-tile.jpg) 0 0/100% 100%;opacity:0;transition:opacity .35s;pointer-events:none}
+.mgrid.done::before{opacity:1}
+.mgrid::after{z-index:3}
+@media(min-width:900px){.fistsec .stick{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:clamp(20px,4vw,60px);padding-top:80px}
+  .ftxt{text-align:left}.ftxt p{margin-left:0;font-size:19px;max-width:30ch}.fistsec h2{font-size:clamp(70px,8vw,120px)}.mgrid{width:min(100%,64vh,560px)}}
+@media(prefers-reduced-motion:reduce){.fistsec{height:auto}.fistsec .stick{position:relative;height:auto;min-height:100svh}}
 
 /* ---------- raise ---------- */
 .raise{background:var(--yellow);color:var(--ink);padding:80px 0;border-bottom:4px solid var(--ink);text-align:center;overflow:hidden}
@@ -383,6 +397,18 @@ section,footer{position:relative;overflow-x:clip}
   <div class="tape t2"><div class="track" data-tape="We are Jacky|Everybody gets home|Loud together|Not going quiet|Get home safe fren|$ALM"></div></div>
 </div>
 
+<!-- ================= ASSEMBLE ================= -->
+<section class="fistsec" id="onefist" aria-label="Many flags, one fist">
+  <div class="stick">
+    <div class="ftxt">
+      <span class="tag">scroll it</span>
+      <h2 class="chunk"><span data-mw>Many</span> <span data-mw>flags.</span><br><span data-mw class="y">One</span> <span data-mw class="y">fist.</span></h2>
+      <p>Every square is a different flag. Alone it is a scrap. Together it is a fist. Keep scrolling.</p>
+    </div>
+    <div class="mgrid" id="mgrid" aria-hidden="true"></div>
+  </div>
+</section>
+
 <!-- ================= STORY ================= -->
 <section class="story" id="story" aria-labelledby="story-h">
   <div class="wrap">
@@ -413,11 +439,6 @@ section,footer{position:relative;overflow-x:clip}
       <li class="ev rv"><time>Dec 7<small>courts</small></time><h3>Murder charges</h3><p>A Brooklyn grand jury indicts the 17-year-old suspect for murder, as outrage grows across the city.</p><p class="src"><a href="https://www.foxnews.com/us/brooklyn-chef-jacky-liang-subway-beating-suspect-faces-upgraded-murder-charge" target="_blank" rel="noopener">Fox News</a><a href="https://www.nbcnewyork.com/news/local/charges-in-chefs-nyc-subway-beating-death-upgraded-to-murder-as-outrage-mounts/6580631/" target="_blank" rel="noopener">NBC New York</a></p></li>
       <li class="ev gold rv"><time>Dec 8<small>X lights up</small></time><h3>CZ pledges. Elon: “I will too.”</h3><p>CZ posts that he is donating in Liang’s memory, then “Donated $20,000 (through my lawyer).” Elon Musk replies “I will too.” Scroll down to see the posts.</p><p class="src"><a href="https://www.newsweek.com/entertainment/celebrities-donate-nyc-subway-victim-family-12803969" target="_blank" rel="noopener">Newsweek</a><a href="https://www.globaltimes.cn/page/202612/1375887.shtml" target="_blank" rel="noopener">Global Times</a></p></li>
     </ol>
-
-    <div class="notes">
-      <div class="note rv"><h4>What we can't confirm</h4><p>The size or date of any donation by Elon Musk (his post says only “I will too”), and whether bias played a role in the attack. We won't pretend to know. A long “statement” with a “$2 million donation” attributed to Musk has circulated; we found no such post by him, so we don't use it.</p></div>
-      <div class="note rv" style="background:var(--white)"><h4>Want to actually help?</h4><p>Give to the family directly, not to a token. The fundraiser is organized by Jacky’s cousin Jimmy Wu: <a href="https://www.gofundme.com/f/help-liang-jiecais-family-after-the-brutal-brooklyn-subway" target="_blank" rel="noopener">GoFundMe for the Liang family</a>. $ALM is a community memecoin and has no connection to the family or the fundraiser.</p></div>
-    </div>
   </div>
 </section>
 
@@ -547,7 +568,7 @@ section,footer{position:relative;overflow-x:clip}
     </div>
     <div class="legal">
       <p><b>$ALM is a community memecoin.</b> It has no intrinsic value or expectation of financial return. Not financial advice. Crypto is risky and you can lose everything you put in. Do your own research.</p>
-      <p>$ALM is not affiliated with the family of Liang Jie Cai, CZ, Elon Musk, Binance, X, or any news outlet linked here. Names and posts are shown for reporting and context only. If you want to help the family, <a href="https://www.gofundme.com/f/help-liang-jiecais-family-after-the-brutal-brooklyn-subway" target="_blank" rel="noopener">give to them directly</a>.</p>
+      <p>$ALM is not affiliated with CZ, Elon Musk, Binance, X, or any news outlet linked here. Names and posts are shown for reporting and context only.</p>
     </div>
   </div>
 </footer>
@@ -765,16 +786,49 @@ $$("[data-tape]").forEach(t => {
   t.innerHTML = one.repeat(3) + one.repeat(3);
 });
 
-// floating flag confetti in hero
+// floating real Asian flags in hero (self-hosted flag-icons SVGs in /flags)
 (function () {
-  const box = $("#flags"), pal = [["#d4101c", "#ffd23f"], ["#fff", "#d4101c"], ["#2e5cff", "#fff"], ["#ffd23f", "#d4101c"], ["#1a9a4a", "#fff"], ["#fff", "#2e5cff"], ["#ef2b36", "#fff"]];
-  for (let i = 0; i < 16; i++) {
-    const f = document.createElement("i"), c = pal[i % pal.length];
-    f.style.left = (Math.random() * 100) + "%"; f.style.background = "linear-gradient(" + c[0] + " 0 50%," + c[1] + " 50%)";
-    f.style.animationDuration = (14 + Math.random() * 16) + "s"; f.style.animationDelay = (-Math.random() * 28) + "s";
-    f.style.setProperty("--rot", (Math.random() * 360 - 180) + "deg"); f.style.scale = (0.6 + Math.random() * 0.9);
+  const box = $("#flags"), codes = ["cn","jp","kr","in","vn","ph","th","id","my","sg","pk","bd","tw","mn","np","lk","kh","la","mm","kz"];
+  const n = innerWidth < 700 ? 14 : 22;
+  for (let i = 0; i < n; i++) {
+    const f = document.createElement("img"); f.src = "flag-" + codes[i % codes.length] + ".svg"; f.alt = ""; f.decoding = "async";
+    const w = 40 + Math.random() * 40; f.style.width = w + "px"; f.style.left = (Math.random() * 96) + "%";
+    f.style.animationDuration = (16 + Math.random() * 16) + "s"; f.style.animationDelay = (-Math.random() * 32) + "s";
+    f.style.setProperty("--rot", (Math.random() * 120 - 60) + "deg");
     box.appendChild(f);
   }
+})();
+
+// "Many flags. One fist." assemble-on-scroll tiles
+(function () {
+  const sec = $("#onefist"), grid = $("#mgrid"), words = $$("[data-mw]");
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  let tiles = [], n = 0, W = 300, seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  function build() {
+    n = innerWidth < 600 ? 6 : 8; seed = 7; grid.style.setProperty("--n", n); grid.innerHTML = ""; tiles = [];
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const t = document.createElement("i"); t.style.backgroundSize = (n * 100) + "% " + (n * 100) + "%";
+      t.style.backgroundPosition = (x / (n - 1) * 100) + "% " + (y / (n - 1) * 100) + "%";
+      const a = rnd() * Math.PI * 2, r = 0.7 + rnd() * 1.0;
+      tiles.push({ el: t, dx: Math.cos(a) * r, dy: Math.sin(a) * r * 1.15, rot: (rnd() - .5) * 220, s: .45 + rnd() * .5, lag: rnd() * .3 });
+      grid.appendChild(t);
+    }
+    W = grid.clientWidth || 300;
+  }
+  function draw(p) {
+    tiles.forEach(t => {
+      const k = RM ? 1 : clamp((p - t.lag) / .6, 0, 1), e = 1 - Math.pow(1 - k, 3), q = 1 - e;
+      t.el.style.transform = "translate3d(" + (t.dx * W * q).toFixed(1) + "px," + (t.dy * W * q).toFixed(1) + "px,0) rotate(" + (t.rot * q).toFixed(1) + "deg) scale(" + ((1 - (1 - t.s) * q) * 1.012).toFixed(3) + ")";
+      t.el.style.opacity = (.35 + .65 * e).toFixed(3);
+    });
+    grid.classList.toggle("done", RM || p > .88);
+    words.forEach((w, i) => w.classList.toggle("on", RM || p > i * .2 + .05));
+  }
+  let tick = false;
+  function onS() { tick = false; const r = sec.getBoundingClientRect(), span = r.height - innerHeight; draw(RM || span <= 0 ? 1 : clamp(-r.top / span * 1.12 + .02, 0, 1)); }
+  addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(onS); } }, { passive: true });
+  let rw = innerWidth; addEventListener("resize", () => { if (Math.abs(innerWidth - rw) > 80) { rw = innerWidth; build(); } W = grid.clientWidth || W; onS(); });
+  build(); onS();
 })();
 
 // raise your fist

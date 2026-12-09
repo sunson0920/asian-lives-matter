@@ -99,11 +99,16 @@ section,footer{position:relative;overflow-x:clip}
 
 /* ---------- hero ---------- */
 .hero{overflow:clip;padding:118px 0 90px;background:var(--deep);isolation:isolate;border-bottom:4px solid var(--ink)}
-.hero::before{content:"";position:absolute;left:50%;top:44%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;z-index:-3;
-  background:repeating-conic-gradient(from 0deg,rgba(239,43,54,.55) 0 7deg,rgba(115,0,7,0) 7deg 15deg);animation:spin 90s linear infinite;
-  -webkit-mask:radial-gradient(circle,#000 0,#000 8%,transparent 38%);mask:radial-gradient(circle,#000 0,#000 8%,transparent 38%)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(rgba(0,0,0,.28) 1.5px,transparent 1.6px) 0 0/14px 14px;opacity:.55}
-@keyframes spin{to{transform:rotate(360deg)}}
+/* premium hero background: deep logo red -> darker edges, soft spotlight behind fist, subtle grain, faint fist watermark */
+.hero::before{content:"";position:absolute;inset:0;z-index:-3;
+  background:
+    radial-gradient(46% 58% at 74% 56%,rgba(255,196,86,.20) 0,rgba(214,60,40,.12) 34%,rgba(115,0,7,0) 68%),
+    radial-gradient(38% 46% at 18% 38%,rgba(196,30,38,.22) 0,rgba(115,0,7,0) 70%),
+    radial-gradient(120% 100% at 50% 40%,#7d020a 0%,#640106 46%,#3a0004 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-fist-bg{position:absolute;z-index:-2;left:-14vw;top:6%;height:130%;width:44vw;background:url(fist.webp) center/contain no-repeat;opacity:.055;filter:grayscale(1) brightness(2.2);pointer-events:none;transform:rotate(-8deg)}
+@media(max-width:899px){.hero-fist-bg{display:none}}
 .flags{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .flags img{position:absolute;bottom:-70px;aspect-ratio:4/3;object-fit:cover;border:3px solid var(--ink);border-radius:6px;box-shadow:3px 3px 0 var(--ink);animation:rise linear infinite;opacity:.95}
 @keyframes rise{from{transform:translateY(0) rotate(0)}to{transform:translateY(-110vh) rotate(var(--rot,200deg))}}
@@ -386,6 +391,7 @@ section,footer{position:relative;overflow-x:clip}
 <main id="top">
 <!-- ================= HERO ================= -->
 <section class="hero" aria-labelledby="h1">
+  <div class="hero-fist-bg" aria-hidden="true"></div>
   <div class="flags" id="flags" aria-hidden="true"></div>
   <div class="wrap grid">
     <div>
